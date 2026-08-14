@@ -1,0 +1,1325 @@
+<style>
+.busa-mr{
+  /* palette claire : neutres legerement froids, pour ne pas se battre
+     avec les 30 couleurs de franchise qui servent d'accent */
+  --mr-ground:#ffffff; --mr-surface:#f4f6f8; --mr-line:#e4e8ed;
+  --mr-ink:#15181d; --mr-ink2:#5b636f; --mr-ink3:#8b939f;
+  --mr-team:#15181d; --mr-team-rgb:21,24,29;
+  /* les logos NBA sont dessines pour un fond clair : sur fond sombre on les
+     pose sur une pastille claire, sinon les marques monochromes disparaissent */
+  --mr-crest-bg:none; --mr-crest-pad:0;
+
+  max-width:640px; margin:0 auto; background:var(--mr-ground); color:var(--mr-ink);
+  border:1px solid var(--mr-line); border-radius:14px; overflow:hidden;
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,
+    "Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.45; text-align:left;
+  -webkit-font-smoothing:antialiased;
+}
+.busa-mr *,.busa-mr *::before,.busa-mr *::after{box-sizing:border-box;}
+.busa-mr p,.busa-mr h2,.busa-mr h3{margin:0; padding:0;}
+
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .busa-mr:not([data-busa-theme="light"]){
+    --mr-ground:#101317; --mr-surface:#191d23; --mr-line:#272c34;
+    --mr-ink:#e9ecf0; --mr-ink2:#9ba3af; --mr-ink3:#6e7683;
+    /* accent neutre, quand aucune franchise n'est choisie : sans lui,
+       l'en-tete "Les 30 franchises" resterait noir sur noir */
+    --mr-team:#e9ecf0; --mr-team-rgb:233,236,240;
+    --mr-crest-bg:#eef1f5; --mr-crest-pad:.26rem;
+  }
+}
+:root[data-theme="dark"] .busa-mr:not([data-busa-theme="light"]){
+  --mr-ground:#101317; --mr-surface:#191d23; --mr-line:#272c34;
+  --mr-ink:#e9ecf0; --mr-ink2:#9ba3af; --mr-ink3:#6e7683;
+  --mr-team:#e9ecf0; --mr-team-rgb:233,236,240;
+  --mr-crest-bg:#eef1f5; --mr-crest-pad:.26rem;
+}
+
+/* --- en-tete --- */
+.busa-mr .mr-head{
+  display:flex; gap:.75rem 1rem; align-items:center; justify-content:space-between;
+  padding:.95rem 1rem .85rem; border-bottom:1px solid var(--mr-line);
+}
+.busa-mr .mr-id{display:flex; align-items:center; gap:.65rem; min-width:0;}
+.busa-mr .mr-idtxt{min-width:0;}
+.busa-mr .mr-eyebrow{
+  font-size:.62rem; font-weight:600; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--mr-ink3);
+}
+.busa-mr .mr-title{
+  font-size:1.1rem; font-weight:650; letter-spacing:-.015em; line-height:1.2;
+  color:var(--mr-ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.busa-mr .mr-count{
+  flex:none; text-align:right; font-size:.7rem; line-height:1.25; color:var(--mr-ink3);
+}
+.busa-mr .mr-count b{
+  display:block; font-size:1.05rem; font-weight:700; color:var(--mr-team);
+  font-variant-numeric:tabular-nums;
+}
+/* Hauteur des logos donnee en rem, jamais en %. Un "height:100%" sur un
+   element de grille ne se resout pas si la piste est en `auto` : le navigateur
+   retombe sur la hauteur intrinseque du SVG, qui deborde de la case
+   (Houston depassait de 20 px). */
+
+/* ecusson : logo fourni par le site, sinon monogramme aux couleurs du club */
+.busa-mr .mr-crest{
+  flex:none; display:grid; place-items:center;
+  width:2.4rem; height:2.4rem; border-radius:50%;
+  background:rgba(var(--mr-team-rgb),.11);
+  box-shadow:inset 0 0 0 1px rgba(var(--mr-team-rgb),.22);
+  font-size:.62rem; color:var(--mr-team); overflow:hidden;
+}
+.busa-mr .mr-crest img{width:100%; height:1.9rem; object-fit:contain; display:block;}
+.busa-mr .mr-mono{font-weight:750; pointer-events:none;}
+.busa-mr .mr-crest.has-logo{
+  background:var(--mr-crest-bg,none); box-shadow:none; padding:var(--mr-crest-pad,0);
+}
+/* logos servis uniquement en blanc : pastille foncee dans les deux themes */
+.busa-mr .mr-crest.has-logo.chip-dark{background:#15181d; padding:.26rem;}
+
+/* --- barre de filtres --- */
+.busa-mr .mr-bar{
+  display:flex; gap:.5rem; align-items:center;
+  padding:.6rem 1rem; border-bottom:1px solid var(--mr-line);
+}
+.busa-mr .mr-all{
+  flex:none; font:inherit; font-size:.78rem; font-weight:600; color:var(--mr-ink2);
+  background:var(--mr-surface); border:1px solid var(--mr-line); border-radius:999px;
+  padding:.34rem .8rem; cursor:pointer; transition:background .15s,color .15s;
+}
+.busa-mr .mr-all[aria-pressed="true"]{
+  background:rgba(var(--mr-team-rgb),.1); color:var(--mr-team);
+  border-color:rgba(var(--mr-team-rgb),.3);
+}
+.busa-mr .mr-search{position:relative; flex:1 1 auto; min-width:0; display:block;}
+.busa-mr .mr-search::before{
+  content:""; position:absolute; left:.7rem; top:50%; width:.62rem; height:.62rem;
+  margin-top:-.42rem; border:1.6px solid var(--mr-ink3); border-radius:50%;
+  pointer-events:none;
+}
+.busa-mr .mr-search::after{
+  content:""; position:absolute; left:1.22rem; top:50%; width:.34rem;
+  border-top:1.6px solid var(--mr-ink3); transform:rotate(45deg);
+  transform-origin:left center; pointer-events:none;
+}
+.busa-mr input[type="search"]{
+  -webkit-appearance:none; appearance:none; width:100%;
+  font:inherit; font-size:.82rem; color:var(--mr-ink);
+  background:var(--mr-surface); border:1px solid var(--mr-line); border-radius:9px;
+  padding:.4rem .7rem .4rem 1.75rem;
+}
+.busa-mr input[type="search"]::-webkit-search-cancel-button{cursor:pointer;}
+.busa-mr input[type="search"]::placeholder{color:var(--mr-ink3);}
+.busa-mr input[type="search"]:focus-visible,
+.busa-mr .mr-all:focus-visible,
+.busa-mr .mr-grid button:focus-visible{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+/* --- grille des 30 franchises --- */
+/* minmax(0,1fr) et non 1fr : la taille intrinseque des SVG deborderait la piste */
+.busa-mr .mr-grid{
+  display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:.15rem;
+  padding:.55rem .8rem .65rem; border-bottom:1px solid var(--mr-line);
+}
+.busa-mr .mr-grid button{
+  display:grid; place-items:center; height:2.55rem; padding:.28rem; min-width:0;
+  font:inherit; font-size:.56rem; color:var(--mr-ink2);
+  background:transparent; border:1px solid transparent; border-radius:9px;
+  cursor:pointer; transition:background .15s,border-color .15s,opacity .15s;
+}
+.busa-mr .mr-grid img{
+  width:100%; height:1.7rem; object-fit:contain; display:block; pointer-events:none;
+}
+/* quand une franchise est selectionnee, les 29 autres passent en retrait */
+.busa-mr .mr-grid.is-picked button{opacity:.45;}
+.busa-mr .mr-grid button:hover{background:var(--mr-surface); opacity:1;}
+.busa-mr .mr-grid button[aria-pressed="true"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+/* pastille claire sous les logos en mode sombre, comme pour l'ecusson */
+.busa-mr .mr-grid button.chip{background:var(--mr-crest-bg,none); padding:.36rem;}
+.busa-mr .mr-grid button.chip-dark{background:#15181d; padding:.36rem;}
+.busa-mr .mr-grid button.chip-dark[aria-pressed="true"]{border-color:rgba(var(--mr-team-rgb),.55);}
+
+/* --- liste --- */
+.busa-mr .mr-list{
+  max-height:min(62vh,34rem); overflow-y:auto; overscroll-behavior:contain;
+  scrollbar-width:thin; scrollbar-color:var(--mr-line) transparent;
+}
+.busa-mr .mr-list::-webkit-scrollbar{width:8px;}
+.busa-mr .mr-list::-webkit-scrollbar-thumb{background:var(--mr-line); border-radius:4px;}
+
+/* en-tete de franchise, uniquement en vue "toutes les franchises" */
+.busa-mr .mr-grp{
+  position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:.5rem;
+  padding:.5rem 1rem .35rem; background:var(--mr-ground);
+}
+.busa-mr .mr-grp span{
+  flex:none; width:1.15rem; height:1.15rem; display:grid; place-items:center;
+  border-radius:3px;
+}
+.busa-mr .mr-grp img{width:100%; height:1rem; object-fit:contain; display:block;}
+.busa-mr .mr-grp span.chip{background:var(--mr-crest-bg,none);}
+.busa-mr .mr-grp span.chip-dark{background:#15181d; padding:1px;}
+.busa-mr .mr-grp h3{
+  font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--mr-team);
+}
+.busa-mr .mr-grp em{
+  margin-left:auto; font-style:normal; font-size:.68rem; color:var(--mr-ink3);
+  font-variant-numeric:tabular-nums;
+}
+
+.busa-mr .mr-j{
+  display:grid; grid-template-columns:2.65rem 1fr; align-items:center; gap:.7rem;
+  padding:.4rem 1rem; border-top:1px solid var(--mr-line);
+}
+.busa-mr .mr-grp + .mr-j{border-top:0;}
+.busa-mr .mr-num{
+  display:grid; place-items:center; height:1.85rem; border-radius:7px;
+  background:rgba(var(--mr-team-rgb),.12); color:var(--mr-team);
+  font-size:.95rem; font-weight:750; letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+}
+.busa-mr .mr-num.is-long{font-size:.72rem;}
+.busa-mr .mr-who{min-width:0;}
+.busa-mr .mr-p{
+  display:flex; align-items:baseline; gap:.4rem;
+  font-size:.9rem; font-weight:550; color:var(--mr-ink);
+}
+.busa-mr .mr-p b{
+  min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  font-weight:inherit;
+}
+.busa-mr .mr-n{
+  display:block; font-size:.72rem; line-height:1.35; color:var(--mr-ink3);
+}
+.busa-mr mark{background:rgba(var(--mr-team-rgb),.22); color:inherit; border-radius:3px;}
+
+.busa-mr .mr-tag{
+  flex:none; padding:.03rem .3rem;
+  font-size:.58rem; font-weight:650; letter-spacing:.05em; text-transform:uppercase;
+  color:var(--mr-ink2); background:var(--mr-surface);
+  border:1px solid var(--mr-line); border-radius:4px;
+}
+.busa-mr .mr-empty{
+  padding:2.2rem 1.5rem; text-align:center; color:var(--mr-ink3); font-size:.85rem;
+}
+.busa-mr .mr-empty b{display:block; color:var(--mr-ink2); font-size:.95rem; margin-bottom:.2rem;}
+
+/* --- note de bas de widget --- */
+.busa-mr .mr-note{
+  padding:.65rem 1rem .75rem; border-top:1px solid var(--mr-line);
+  background:var(--mr-surface);
+  font-size:.7rem; line-height:1.5; color:var(--mr-ink3);
+}
+.busa-mr .mr-note b{color:var(--mr-ink2); font-weight:600;}
+.busa-mr .mr-note a{color:inherit; text-decoration:underline;}
+
+.busa-mr .mr-sr{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+}
+
+/* mobile : 6 colonnes de logos au lieu de 10, le reste suit */
+@media (max-width:430px){
+  .busa-mr .mr-grid{grid-template-columns:repeat(6,minmax(0,1fr)); gap:.1rem;}
+  /* 6 colonnes = 5 rangees au lieu de 3 : on resserre les cases et la liste
+     pour que l'ensemble reste manoeuvrable sur un ecran de telephone */
+  .busa-mr .mr-grid button{height:2.25rem;}
+  .busa-mr .mr-grid img{height:1.5rem;}
+  .busa-mr .mr-list{max-height:min(55vh,30rem);}
+  .busa-mr .mr-title{font-size:1rem;}
+  .busa-mr .mr-p{font-size:.86rem;}
+  .busa-mr .mr-j{grid-template-columns:2.4rem 1fr; gap:.55rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  .busa-mr *{transition:none !important;}
+}
+
+/* ==== version sans JavaScript ============================================
+   Le filtre est un groupe de boutons radio caches ; chaque logo est le
+   <label> de son bouton. Tout ce qui suit ne fait que montrer ou cacher.   */
+
+.busa-mr .mr-r{
+  position:absolute; width:1px; height:1px; margin:-1px; padding:0;
+  overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+}
+.busa-mr label{display:block; margin:0; padding:0;}
+
+/* les logos sont des fonds : declares une fois par franchise, ils servent a
+   trois endroits (grille, ecusson, en-tete de groupe) sans se repeter */
+.busa-mr .mr-logo{
+  display:block; width:100%; height:1.7rem;
+  background-repeat:no-repeat; background-position:center; background-size:contain;
+}
+.busa-mr .mr-crest .mr-logo{height:1.9rem;}
+.busa-mr .mr-grp .mr-logo{height:1rem;}
+
+/* --- en-tetes : un par franchise, un seul visible a la fois --- */
+.busa-mr .mr-head{display:none;}
+
+/* --- barre au-dessus de la grille --- */
+.busa-mr .mr-bar label{
+  flex:none; font-size:.78rem; font-weight:600; color:var(--mr-ink2);
+  background:var(--mr-surface); border:1px solid var(--mr-line); border-radius:999px;
+  padding:.34rem .8rem; cursor:pointer; transition:background .15s,color .15s;
+}
+.busa-mr .mr-bar em{
+  margin-left:auto; font-style:normal; font-size:.72rem; color:var(--mr-ink3);
+}
+
+/* --- grille des 30 franchises --- */
+.busa-mr .mr-grid label{
+  display:grid; place-items:center; height:2.55rem; padding:.28rem; min-width:0;
+  border:1px solid transparent; border-radius:9px; cursor:pointer;
+  transition:background .15s,border-color .15s,opacity .15s;
+}
+.busa-mr .mr-grid label:hover{background:var(--mr-surface); opacity:1;}
+.busa-mr .mr-grid label.chip{background:var(--mr-crest-bg,none); padding:.36rem;}
+.busa-mr .mr-grid label.chip-dark{background:#15181d; padding:.36rem;}
+
+/* --- couleur d'accent portee par le bloc, heritee par ses lignes --- */
+.busa-mr .mr-tc{--mr-team:var(--c-l); --mr-team-rgb:var(--c-lr);}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .busa-mr:not([data-busa-theme="light"]) .mr-tc{
+    --mr-team:var(--c-d); --mr-team-rgb:var(--c-dr);
+  }
+}
+:root[data-theme="dark"] .busa-mr:not([data-busa-theme="light"]) .mr-tc{
+  --mr-team:var(--c-d); --mr-team-rgb:var(--c-dr);
+}
+
+/* --- une seule regle pour les 30 : des qu'une franchise est choisie,
+       "Toutes" n'est plus coche, les autres logos passent en retrait
+       et les en-tetes de groupe deviennent redondants --- */
+.busa-mr #busamr-ALL:not(:checked) ~ .mr-wrap .mr-grid label{opacity:.45;}
+.busa-mr #busamr-ALL:not(:checked) ~ .mr-wrap .mr-grp{display:none;}
+.busa-mr #busamr-ALL:checked ~ .mr-wrap .mr-bar label{
+  background:rgba(var(--mr-team-rgb),.1); color:var(--mr-team);
+  border-color:rgba(var(--mr-team-rgb),.3);
+}
+.busa-mr #busamr-ALL:checked ~ .mr-wrap .h-ALL{display:flex;}
+.busa-mr #busamr-ALL:focus-visible ~ .mr-wrap .mr-bar label{
+  outline:2px solid var(--mr-team); outline-offset:2px;
+}
+
+
+.busa-mr #busamr-ATL:checked ~ .mr-wrap .h-ATL{display:flex;}
+.busa-mr #busamr-ATL:checked ~ .mr-wrap .mr-blk:not(.t-ATL){display:none;}
+.busa-mr #busamr-ATL:checked ~ .mr-wrap label[for="busamr-ATL"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-ATL:focus-visible ~ .mr-wrap label[for="busamr-ATL"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-BKN:checked ~ .mr-wrap .h-BKN{display:flex;}
+.busa-mr #busamr-BKN:checked ~ .mr-wrap .mr-blk:not(.t-BKN){display:none;}
+.busa-mr #busamr-BKN:checked ~ .mr-wrap label[for="busamr-BKN"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-BKN:focus-visible ~ .mr-wrap label[for="busamr-BKN"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-BOS:checked ~ .mr-wrap .h-BOS{display:flex;}
+.busa-mr #busamr-BOS:checked ~ .mr-wrap .mr-blk:not(.t-BOS){display:none;}
+.busa-mr #busamr-BOS:checked ~ .mr-wrap label[for="busamr-BOS"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-BOS:focus-visible ~ .mr-wrap label[for="busamr-BOS"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-CHA:checked ~ .mr-wrap .h-CHA{display:flex;}
+.busa-mr #busamr-CHA:checked ~ .mr-wrap .mr-blk:not(.t-CHA){display:none;}
+.busa-mr #busamr-CHA:checked ~ .mr-wrap label[for="busamr-CHA"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-CHA:focus-visible ~ .mr-wrap label[for="busamr-CHA"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-CHI:checked ~ .mr-wrap .h-CHI{display:flex;}
+.busa-mr #busamr-CHI:checked ~ .mr-wrap .mr-blk:not(.t-CHI){display:none;}
+.busa-mr #busamr-CHI:checked ~ .mr-wrap label[for="busamr-CHI"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-CHI:focus-visible ~ .mr-wrap label[for="busamr-CHI"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-CLE:checked ~ .mr-wrap .h-CLE{display:flex;}
+.busa-mr #busamr-CLE:checked ~ .mr-wrap .mr-blk:not(.t-CLE){display:none;}
+.busa-mr #busamr-CLE:checked ~ .mr-wrap label[for="busamr-CLE"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-CLE:focus-visible ~ .mr-wrap label[for="busamr-CLE"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-DAL:checked ~ .mr-wrap .h-DAL{display:flex;}
+.busa-mr #busamr-DAL:checked ~ .mr-wrap .mr-blk:not(.t-DAL){display:none;}
+.busa-mr #busamr-DAL:checked ~ .mr-wrap label[for="busamr-DAL"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-DAL:focus-visible ~ .mr-wrap label[for="busamr-DAL"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-DEN:checked ~ .mr-wrap .h-DEN{display:flex;}
+.busa-mr #busamr-DEN:checked ~ .mr-wrap .mr-blk:not(.t-DEN){display:none;}
+.busa-mr #busamr-DEN:checked ~ .mr-wrap label[for="busamr-DEN"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-DEN:focus-visible ~ .mr-wrap label[for="busamr-DEN"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-DET:checked ~ .mr-wrap .h-DET{display:flex;}
+.busa-mr #busamr-DET:checked ~ .mr-wrap .mr-blk:not(.t-DET){display:none;}
+.busa-mr #busamr-DET:checked ~ .mr-wrap label[for="busamr-DET"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-DET:focus-visible ~ .mr-wrap label[for="busamr-DET"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-GSW:checked ~ .mr-wrap .h-GSW{display:flex;}
+.busa-mr #busamr-GSW:checked ~ .mr-wrap .mr-blk:not(.t-GSW){display:none;}
+.busa-mr #busamr-GSW:checked ~ .mr-wrap label[for="busamr-GSW"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-GSW:focus-visible ~ .mr-wrap label[for="busamr-GSW"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-HOU:checked ~ .mr-wrap .h-HOU{display:flex;}
+.busa-mr #busamr-HOU:checked ~ .mr-wrap .mr-blk:not(.t-HOU){display:none;}
+.busa-mr #busamr-HOU:checked ~ .mr-wrap label[for="busamr-HOU"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-HOU:focus-visible ~ .mr-wrap label[for="busamr-HOU"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-IND:checked ~ .mr-wrap .h-IND{display:flex;}
+.busa-mr #busamr-IND:checked ~ .mr-wrap .mr-blk:not(.t-IND){display:none;}
+.busa-mr #busamr-IND:checked ~ .mr-wrap label[for="busamr-IND"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-IND:focus-visible ~ .mr-wrap label[for="busamr-IND"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-LAC:checked ~ .mr-wrap .h-LAC{display:flex;}
+.busa-mr #busamr-LAC:checked ~ .mr-wrap .mr-blk:not(.t-LAC){display:none;}
+.busa-mr #busamr-LAC:checked ~ .mr-wrap label[for="busamr-LAC"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-LAC:focus-visible ~ .mr-wrap label[for="busamr-LAC"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-LAL:checked ~ .mr-wrap .h-LAL{display:flex;}
+.busa-mr #busamr-LAL:checked ~ .mr-wrap .mr-blk:not(.t-LAL){display:none;}
+.busa-mr #busamr-LAL:checked ~ .mr-wrap label[for="busamr-LAL"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-LAL:focus-visible ~ .mr-wrap label[for="busamr-LAL"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-MEM:checked ~ .mr-wrap .h-MEM{display:flex;}
+.busa-mr #busamr-MEM:checked ~ .mr-wrap .mr-blk:not(.t-MEM){display:none;}
+.busa-mr #busamr-MEM:checked ~ .mr-wrap label[for="busamr-MEM"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-MEM:focus-visible ~ .mr-wrap label[for="busamr-MEM"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-MIA:checked ~ .mr-wrap .h-MIA{display:flex;}
+.busa-mr #busamr-MIA:checked ~ .mr-wrap .mr-blk:not(.t-MIA){display:none;}
+.busa-mr #busamr-MIA:checked ~ .mr-wrap label[for="busamr-MIA"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-MIA:focus-visible ~ .mr-wrap label[for="busamr-MIA"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-MIL:checked ~ .mr-wrap .h-MIL{display:flex;}
+.busa-mr #busamr-MIL:checked ~ .mr-wrap .mr-blk:not(.t-MIL){display:none;}
+.busa-mr #busamr-MIL:checked ~ .mr-wrap label[for="busamr-MIL"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-MIL:focus-visible ~ .mr-wrap label[for="busamr-MIL"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-MIN:checked ~ .mr-wrap .h-MIN{display:flex;}
+.busa-mr #busamr-MIN:checked ~ .mr-wrap .mr-blk:not(.t-MIN){display:none;}
+.busa-mr #busamr-MIN:checked ~ .mr-wrap label[for="busamr-MIN"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-MIN:focus-visible ~ .mr-wrap label[for="busamr-MIN"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-NOP:checked ~ .mr-wrap .h-NOP{display:flex;}
+.busa-mr #busamr-NOP:checked ~ .mr-wrap .mr-blk:not(.t-NOP){display:none;}
+.busa-mr #busamr-NOP:checked ~ .mr-wrap label[for="busamr-NOP"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-NOP:focus-visible ~ .mr-wrap label[for="busamr-NOP"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-NYK:checked ~ .mr-wrap .h-NYK{display:flex;}
+.busa-mr #busamr-NYK:checked ~ .mr-wrap .mr-blk:not(.t-NYK){display:none;}
+.busa-mr #busamr-NYK:checked ~ .mr-wrap label[for="busamr-NYK"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-NYK:focus-visible ~ .mr-wrap label[for="busamr-NYK"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-OKC:checked ~ .mr-wrap .h-OKC{display:flex;}
+.busa-mr #busamr-OKC:checked ~ .mr-wrap .mr-blk:not(.t-OKC){display:none;}
+.busa-mr #busamr-OKC:checked ~ .mr-wrap label[for="busamr-OKC"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-OKC:focus-visible ~ .mr-wrap label[for="busamr-OKC"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-ORL:checked ~ .mr-wrap .h-ORL{display:flex;}
+.busa-mr #busamr-ORL:checked ~ .mr-wrap .mr-blk:not(.t-ORL){display:none;}
+.busa-mr #busamr-ORL:checked ~ .mr-wrap label[for="busamr-ORL"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-ORL:focus-visible ~ .mr-wrap label[for="busamr-ORL"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-PHI:checked ~ .mr-wrap .h-PHI{display:flex;}
+.busa-mr #busamr-PHI:checked ~ .mr-wrap .mr-blk:not(.t-PHI){display:none;}
+.busa-mr #busamr-PHI:checked ~ .mr-wrap label[for="busamr-PHI"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-PHI:focus-visible ~ .mr-wrap label[for="busamr-PHI"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-PHX:checked ~ .mr-wrap .h-PHX{display:flex;}
+.busa-mr #busamr-PHX:checked ~ .mr-wrap .mr-blk:not(.t-PHX){display:none;}
+.busa-mr #busamr-PHX:checked ~ .mr-wrap label[for="busamr-PHX"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-PHX:focus-visible ~ .mr-wrap label[for="busamr-PHX"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-POR:checked ~ .mr-wrap .h-POR{display:flex;}
+.busa-mr #busamr-POR:checked ~ .mr-wrap .mr-blk:not(.t-POR){display:none;}
+.busa-mr #busamr-POR:checked ~ .mr-wrap label[for="busamr-POR"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-POR:focus-visible ~ .mr-wrap label[for="busamr-POR"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-SAC:checked ~ .mr-wrap .h-SAC{display:flex;}
+.busa-mr #busamr-SAC:checked ~ .mr-wrap .mr-blk:not(.t-SAC){display:none;}
+.busa-mr #busamr-SAC:checked ~ .mr-wrap label[for="busamr-SAC"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-SAC:focus-visible ~ .mr-wrap label[for="busamr-SAC"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-SAS:checked ~ .mr-wrap .h-SAS{display:flex;}
+.busa-mr #busamr-SAS:checked ~ .mr-wrap .mr-blk:not(.t-SAS){display:none;}
+.busa-mr #busamr-SAS:checked ~ .mr-wrap label[for="busamr-SAS"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-SAS:focus-visible ~ .mr-wrap label[for="busamr-SAS"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-TOR:checked ~ .mr-wrap .h-TOR{display:flex;}
+.busa-mr #busamr-TOR:checked ~ .mr-wrap .mr-blk:not(.t-TOR){display:none;}
+.busa-mr #busamr-TOR:checked ~ .mr-wrap label[for="busamr-TOR"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-TOR:focus-visible ~ .mr-wrap label[for="busamr-TOR"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-UTA:checked ~ .mr-wrap .h-UTA{display:flex;}
+.busa-mr #busamr-UTA:checked ~ .mr-wrap .mr-blk:not(.t-UTA){display:none;}
+.busa-mr #busamr-UTA:checked ~ .mr-wrap label[for="busamr-UTA"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-UTA:focus-visible ~ .mr-wrap label[for="busamr-UTA"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+.busa-mr #busamr-WAS:checked ~ .mr-wrap .h-WAS{display:flex;}
+.busa-mr #busamr-WAS:checked ~ .mr-wrap .mr-blk:not(.t-WAS){display:none;}
+.busa-mr #busamr-WAS:checked ~ .mr-wrap label[for="busamr-WAS"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+.busa-mr #busamr-WAS:focus-visible ~ .mr-wrap label[for="busamr-WAS"]{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+/* fonds des logos : une seule declaration par franchise */
+.busa-mr .lg-ATL{background-image:url("logos/ATL.svg");}
+.busa-mr .lg-BKN{background-image:url("logos/BKN.svg");}
+.busa-mr .lg-BOS{background-image:url("logos/BOS.svg");}
+.busa-mr .lg-CHA{background-image:url("logos/CHA.svg");}
+.busa-mr .lg-CHI{background-image:url("logos/CHI.svg");}
+.busa-mr .lg-CLE{background-image:url("logos/CLE.svg");}
+.busa-mr .lg-DAL{background-image:url("logos/DAL.svg");}
+.busa-mr .lg-DEN{background-image:url("logos/DEN.svg");}
+.busa-mr .lg-DET{background-image:url("logos/DET.svg");}
+.busa-mr .lg-GSW{background-image:url("logos/GSW.svg");}
+.busa-mr .lg-HOU{background-image:url("logos/HOU.svg");}
+.busa-mr .lg-IND{background-image:url("logos/IND.svg");}
+.busa-mr .lg-LAC{background-image:url("logos/LAC.svg");}
+.busa-mr .lg-LAL{background-image:url("logos/LAL.svg");}
+.busa-mr .lg-MEM{background-image:url("logos/MEM.svg");}
+.busa-mr .lg-MIA{background-image:url("logos/MIA.svg");}
+.busa-mr .lg-MIL{background-image:url("logos/MIL.svg");}
+.busa-mr .lg-MIN{background-image:url("logos/MIN.svg");}
+.busa-mr .lg-NOP{background-image:url("logos/NOP.svg");}
+.busa-mr .lg-NYK{background-image:url("logos/NYK.svg");}
+.busa-mr .lg-OKC{background-image:url("logos/OKC.svg");}
+.busa-mr .lg-ORL{background-image:url("logos/ORL.svg");}
+.busa-mr .lg-PHI{background-image:url("logos/PHI.svg");}
+.busa-mr .lg-PHX{background-image:url("logos/PHX.svg");}
+.busa-mr .lg-POR{background-image:url("logos/POR.svg");}
+.busa-mr .lg-SAC{background-image:url("logos/SAC.svg");}
+.busa-mr .lg-SAS{background-image:url("logos/SAS.svg");}
+.busa-mr .lg-TOR{background-image:url("logos/TOR.svg");}
+.busa-mr .lg-UTA{background-image:url("logos/UTA.svg");}
+.busa-mr .lg-WAS{background-image:url("logos/WAS.svg");}
+</style>
+
+<div class="busa-mr">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-ALL" checked>
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-ATL">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-BOS">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-BKN">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-CHA">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-CHI">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-CLE">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-DAL">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-DEN">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-DET">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-GSW">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-HOU">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-IND">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-LAC">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-LAL">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-MEM">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-MIA">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-MIL">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-MIN">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-NOP">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-NYK">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-OKC">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-ORL">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-PHI">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-PHX">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-POR">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-SAC">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-SAS">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-TOR">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-UTA">
+  <input class="mr-r" type="radio" name="busa-mr-franchise" id="busamr-WAS">
+
+  <div class="mr-wrap">
+  <div class="mr-head h-ALL">
+    <div class="mr-id"><span class="mr-crest" aria-hidden="true">NBA</span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Les 30 franchises</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>224</b>num&eacute;ros</p>
+  </div>
+  <div class="mr-head h-ATL mr-tc" style="--c-l:#C8102E;--c-lr:200,16,46;--c-d:#FF6B6E;--c-dr:255,107,110">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-ATL"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Atlanta Hawks</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>6</b>num&eacute;ros</p>
+  </div>
+  <div class="mr-head h-BOS mr-tc" style="--c-l:#007A33;--c-lr:0,122,51;--c-d:#3FCB78;--c-dr:63,203,120">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-BOS"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Boston Celtics</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>23</b>num&eacute;ros</p>
+  </div>
+  <div class="mr-head h-BKN mr-tc" style="--c-l:#1A1A1A;--c-lr:26,26,26;--c-d:#E8EAED;--c-dr:232,234,237">
+    <div class="mr-id"><span class="mr-crest has-logo chip-dark" aria-hidden="true"><span class="mr-logo lg-BKN"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Brooklyn Nets</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>9</b>num&eacute;ros</p>
+  </div>
+  <div class="mr-head h-CHA mr-tc" style="--c-l:#1D1160;--c-lr:29,17,96;--c-d:#3FC7D8;--c-dr:63,199,216">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-CHA"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Charlotte Hornets</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>1</b>num&eacute;ro</p>
+  </div>
+  <div class="mr-head h-CHI mr-tc" style="--c-l:#CE1141;--c-lr:206,17,65;--c-d:#FF5F79;--c-dr:255,95,121">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-CHI"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Chicago Bulls</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>5</b>num&eacute;ros</p>
+  </div>
+  <div class="mr-head h-CLE mr-tc" style="--c-l:#860038;--c-lr:134,0,56;--c-d:#FDBB30;--c-dr:253,187,48">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-CLE"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Cleveland Cavaliers</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>7</b>num&eacute;ros</p>
+  </div>
+  <div class="mr-head h-DAL mr-tc" style="--c-l:#00538C;--c-lr:0,83,140;--c-d:#5AA9E8;--c-dr:90,169,232">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-DAL"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Dallas Mavericks</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>6</b>num&eacute;ros</p>
+  </div>
+  <div class="mr-head h-DEN mr-tc" style="--c-l:#0E2240;--c-lr:14,34,64;--c-d:#FEC524;--c-dr:254,197,36">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-DEN"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Denver Nuggets</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>7</b>num&eacute;ros</p>
+  </div>
+  <div class="mr-head h-DET mr-tc" style="--c-l:#C8102E;--c-lr:200,16,46;--c-d:#FF6B7E;--c-dr:255,107,126">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-DET"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Detroit Pistons</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>11</b>num&eacute;ros</p>
+  </div>
+  <div class="mr-head h-GSW mr-tc" style="--c-l:#1D428A;--c-lr:29,66,138;--c-d:#FFC72C;--c-dr:255,199,44">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-GSW"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Golden State Warriors</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>7</b>num&eacute;ros</p>
+  </div>
+  <div class="mr-head h-HOU mr-tc" style="--c-l:#CE1141;--c-lr:206,17,65;--c-d:#FF5F79;--c-dr:255,95,121">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-HOU"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Houston Rockets</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>7</b>num&eacute;ros</p>
+  </div>
+  <div class="mr-head h-IND mr-tc" style="--c-l:#002D62;--c-lr:0,45,98;--c-d:#FDBB30;--c-dr:253,187,48">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-IND"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Indiana Pacers</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>5</b>num&eacute;ros</p>
+  </div>
+  <div class="mr-head h-LAC mr-tc" style="--c-l:#C8102E;--c-lr:200,16,46;--c-d:#FF6B7E;--c-dr:255,107,126">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-LAC"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Los Angeles Clippers</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>0</b>num&eacute;ro</p>
+  </div>
+  <div class="mr-head h-LAL mr-tc" style="--c-l:#552583;--c-lr:85,37,131;--c-d:#FDB927;--c-dr:253,185,39">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-LAL"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Los Angeles Lakers</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>18</b>num&eacute;ros</p>
+  </div>
+  <div class="mr-head h-MEM mr-tc" style="--c-l:#4C6BA5;--c-lr:76,107,165;--c-d:#8FAEE0;--c-dr:143,174,224">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-MEM"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Memphis Grizzlies</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>3</b>num&eacute;ros</p>
+  </div>
+  <div class="mr-head h-MIA mr-tc" style="--c-l:#98002E;--c-lr:152,0,46;--c-d:#F9A01B;--c-dr:249,160,27">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-MIA"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Miami Heat</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>8</b>num&eacute;ros</p>
+  </div>
+  <div class="mr-head h-MIL mr-tc" style="--c-l:#00471B;--c-lr:0,71,27;--c-d:#4FBF6E;--c-dr:79,191,110">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-MIL"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Milwaukee Bucks</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>9</b>num&eacute;ros</p>
+  </div>
+  <div class="mr-head h-MIN mr-tc" style="--c-l:#0C2340;--c-lr:12,35,64;--c-d:#8FD44A;--c-dr:143,212,74">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-MIN"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Minnesota Timberwolves</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>1</b>num&eacute;ro</p>
+  </div>
+  <div class="mr-head h-NOP mr-tc" style="--c-l:#0C2340;--c-lr:12,35,64;--c-d:#D4B876;--c-dr:212,184,118">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-NOP"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">New Orleans Pelicans</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>2</b>num&eacute;ros</p>
+  </div>
+  <div class="mr-head h-NYK mr-tc" style="--c-l:#0057A8;--c-lr:0,87,168;--c-d:#F58426;--c-dr:245,132,38">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-NYK"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">New York Knicks</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>9</b>num&eacute;ros</p>
+  </div>
+  <div class="mr-head h-OKC mr-tc" style="--c-l:#007AC1;--c-lr:0,122,193;--c-d:#4FB0E8;--c-dr:79,176,232">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-OKC"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Oklahoma City Thunder</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>8</b>num&eacute;ros</p>
+  </div>
+  <div class="mr-head h-ORL mr-tc" style="--c-l:#0077C0;--c-lr:0,119,192;--c-d:#4FB0E8;--c-dr:79,176,232">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-ORL"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Orlando Magic</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>2</b>num&eacute;ros</p>
+  </div>
+  <div class="mr-head h-PHI mr-tc" style="--c-l:#0057A8;--c-lr:0,87,168;--c-d:#5AA9E8;--c-dr:90,169,232">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-PHI"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Philadelphia 76ers</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>9</b>num&eacute;ros</p>
+  </div>
+  <div class="mr-head h-PHX mr-tc" style="--c-l:#1D1160;--c-lr:29,17,96;--c-d:#F07C2E;--c-dr:240,124,46">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-PHX"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Phoenix Suns</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>13</b>num&eacute;ros</p>
+  </div>
+  <div class="mr-head h-POR mr-tc" style="--c-l:#C8102E;--c-lr:200,16,46;--c-d:#FF6B6E;--c-dr:255,107,110">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-POR"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Portland Trail Blazers</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>12</b>num&eacute;ros</p>
+  </div>
+  <div class="mr-head h-SAC mr-tc" style="--c-l:#5A2D81;--c-lr:90,45,129;--c-d:#A97FD8;--c-dr:169,127,216">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-SAC"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Sacramento Kings</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>11</b>num&eacute;ros</p>
+  </div>
+  <div class="mr-head h-SAS mr-tc" style="--c-l:#2A2E33;--c-lr:42,46,51;--c-d:#C4CED4;--c-dr:196,206,212">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-SAS"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">San Antonio Spurs</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>10</b>num&eacute;ros</p>
+  </div>
+  <div class="mr-head h-TOR mr-tc" style="--c-l:#CE1141;--c-lr:206,17,65;--c-d:#FF5F79;--c-dr:255,95,121">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-TOR"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Toronto Raptors</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>1</b>num&eacute;ro</p>
+  </div>
+  <div class="mr-head h-UTA mr-tc" style="--c-l:#002B5C;--c-lr:0,43,92;--c-d:#F9A01B;--c-dr:249,160,27">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-UTA"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Utah Jazz</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>9</b>num&eacute;ros</p>
+  </div>
+  <div class="mr-head h-WAS mr-tc" style="--c-l:#002B5C;--c-lr:0,43,92;--c-d:#F05A72;--c-dr:240,90,114">
+    <div class="mr-id"><span class="mr-crest has-logo" aria-hidden="true"><span class="mr-logo lg-WAS"></span></span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title">Washington Wizards</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b>5</b>num&eacute;ros</p>
+  </div>
+
+  <div class="mr-bar">
+    <label for="busamr-ALL">Toutes</label>
+    <em>Choisissez une franchise ci-dessous</em>
+  </div>
+
+  <div class="mr-grid">
+    <label for="busamr-ATL" class="chip mr-tc" style="--c-l:#C8102E;--c-lr:200,16,46;--c-d:#FF6B6E;--c-dr:255,107,110" title="Atlanta Hawks"><span class="mr-logo lg-ATL"></span><span class="mr-sr">Atlanta Hawks</span></label>
+    <label for="busamr-BOS" class="chip mr-tc" style="--c-l:#007A33;--c-lr:0,122,51;--c-d:#3FCB78;--c-dr:63,203,120" title="Boston Celtics"><span class="mr-logo lg-BOS"></span><span class="mr-sr">Boston Celtics</span></label>
+    <label for="busamr-BKN" class="chip-dark mr-tc" style="--c-l:#1A1A1A;--c-lr:26,26,26;--c-d:#E8EAED;--c-dr:232,234,237" title="Brooklyn Nets"><span class="mr-logo lg-BKN"></span><span class="mr-sr">Brooklyn Nets</span></label>
+    <label for="busamr-CHA" class="chip mr-tc" style="--c-l:#1D1160;--c-lr:29,17,96;--c-d:#3FC7D8;--c-dr:63,199,216" title="Charlotte Hornets"><span class="mr-logo lg-CHA"></span><span class="mr-sr">Charlotte Hornets</span></label>
+    <label for="busamr-CHI" class="chip mr-tc" style="--c-l:#CE1141;--c-lr:206,17,65;--c-d:#FF5F79;--c-dr:255,95,121" title="Chicago Bulls"><span class="mr-logo lg-CHI"></span><span class="mr-sr">Chicago Bulls</span></label>
+    <label for="busamr-CLE" class="chip mr-tc" style="--c-l:#860038;--c-lr:134,0,56;--c-d:#FDBB30;--c-dr:253,187,48" title="Cleveland Cavaliers"><span class="mr-logo lg-CLE"></span><span class="mr-sr">Cleveland Cavaliers</span></label>
+    <label for="busamr-DAL" class="chip mr-tc" style="--c-l:#00538C;--c-lr:0,83,140;--c-d:#5AA9E8;--c-dr:90,169,232" title="Dallas Mavericks"><span class="mr-logo lg-DAL"></span><span class="mr-sr">Dallas Mavericks</span></label>
+    <label for="busamr-DEN" class="chip mr-tc" style="--c-l:#0E2240;--c-lr:14,34,64;--c-d:#FEC524;--c-dr:254,197,36" title="Denver Nuggets"><span class="mr-logo lg-DEN"></span><span class="mr-sr">Denver Nuggets</span></label>
+    <label for="busamr-DET" class="chip mr-tc" style="--c-l:#C8102E;--c-lr:200,16,46;--c-d:#FF6B7E;--c-dr:255,107,126" title="Detroit Pistons"><span class="mr-logo lg-DET"></span><span class="mr-sr">Detroit Pistons</span></label>
+    <label for="busamr-GSW" class="chip mr-tc" style="--c-l:#1D428A;--c-lr:29,66,138;--c-d:#FFC72C;--c-dr:255,199,44" title="Golden State Warriors"><span class="mr-logo lg-GSW"></span><span class="mr-sr">Golden State Warriors</span></label>
+    <label for="busamr-HOU" class="chip mr-tc" style="--c-l:#CE1141;--c-lr:206,17,65;--c-d:#FF5F79;--c-dr:255,95,121" title="Houston Rockets"><span class="mr-logo lg-HOU"></span><span class="mr-sr">Houston Rockets</span></label>
+    <label for="busamr-IND" class="chip mr-tc" style="--c-l:#002D62;--c-lr:0,45,98;--c-d:#FDBB30;--c-dr:253,187,48" title="Indiana Pacers"><span class="mr-logo lg-IND"></span><span class="mr-sr">Indiana Pacers</span></label>
+    <label for="busamr-LAC" class="chip mr-tc" style="--c-l:#C8102E;--c-lr:200,16,46;--c-d:#FF6B7E;--c-dr:255,107,126" title="Los Angeles Clippers"><span class="mr-logo lg-LAC"></span><span class="mr-sr">Los Angeles Clippers</span></label>
+    <label for="busamr-LAL" class="chip mr-tc" style="--c-l:#552583;--c-lr:85,37,131;--c-d:#FDB927;--c-dr:253,185,39" title="Los Angeles Lakers"><span class="mr-logo lg-LAL"></span><span class="mr-sr">Los Angeles Lakers</span></label>
+    <label for="busamr-MEM" class="chip mr-tc" style="--c-l:#4C6BA5;--c-lr:76,107,165;--c-d:#8FAEE0;--c-dr:143,174,224" title="Memphis Grizzlies"><span class="mr-logo lg-MEM"></span><span class="mr-sr">Memphis Grizzlies</span></label>
+    <label for="busamr-MIA" class="chip mr-tc" style="--c-l:#98002E;--c-lr:152,0,46;--c-d:#F9A01B;--c-dr:249,160,27" title="Miami Heat"><span class="mr-logo lg-MIA"></span><span class="mr-sr">Miami Heat</span></label>
+    <label for="busamr-MIL" class="chip mr-tc" style="--c-l:#00471B;--c-lr:0,71,27;--c-d:#4FBF6E;--c-dr:79,191,110" title="Milwaukee Bucks"><span class="mr-logo lg-MIL"></span><span class="mr-sr">Milwaukee Bucks</span></label>
+    <label for="busamr-MIN" class="chip mr-tc" style="--c-l:#0C2340;--c-lr:12,35,64;--c-d:#8FD44A;--c-dr:143,212,74" title="Minnesota Timberwolves"><span class="mr-logo lg-MIN"></span><span class="mr-sr">Minnesota Timberwolves</span></label>
+    <label for="busamr-NOP" class="chip mr-tc" style="--c-l:#0C2340;--c-lr:12,35,64;--c-d:#D4B876;--c-dr:212,184,118" title="New Orleans Pelicans"><span class="mr-logo lg-NOP"></span><span class="mr-sr">New Orleans Pelicans</span></label>
+    <label for="busamr-NYK" class="chip mr-tc" style="--c-l:#0057A8;--c-lr:0,87,168;--c-d:#F58426;--c-dr:245,132,38" title="New York Knicks"><span class="mr-logo lg-NYK"></span><span class="mr-sr">New York Knicks</span></label>
+    <label for="busamr-OKC" class="chip mr-tc" style="--c-l:#007AC1;--c-lr:0,122,193;--c-d:#4FB0E8;--c-dr:79,176,232" title="Oklahoma City Thunder"><span class="mr-logo lg-OKC"></span><span class="mr-sr">Oklahoma City Thunder</span></label>
+    <label for="busamr-ORL" class="chip mr-tc" style="--c-l:#0077C0;--c-lr:0,119,192;--c-d:#4FB0E8;--c-dr:79,176,232" title="Orlando Magic"><span class="mr-logo lg-ORL"></span><span class="mr-sr">Orlando Magic</span></label>
+    <label for="busamr-PHI" class="chip mr-tc" style="--c-l:#0057A8;--c-lr:0,87,168;--c-d:#5AA9E8;--c-dr:90,169,232" title="Philadelphia 76ers"><span class="mr-logo lg-PHI"></span><span class="mr-sr">Philadelphia 76ers</span></label>
+    <label for="busamr-PHX" class="chip mr-tc" style="--c-l:#1D1160;--c-lr:29,17,96;--c-d:#F07C2E;--c-dr:240,124,46" title="Phoenix Suns"><span class="mr-logo lg-PHX"></span><span class="mr-sr">Phoenix Suns</span></label>
+    <label for="busamr-POR" class="chip mr-tc" style="--c-l:#C8102E;--c-lr:200,16,46;--c-d:#FF6B6E;--c-dr:255,107,110" title="Portland Trail Blazers"><span class="mr-logo lg-POR"></span><span class="mr-sr">Portland Trail Blazers</span></label>
+    <label for="busamr-SAC" class="chip mr-tc" style="--c-l:#5A2D81;--c-lr:90,45,129;--c-d:#A97FD8;--c-dr:169,127,216" title="Sacramento Kings"><span class="mr-logo lg-SAC"></span><span class="mr-sr">Sacramento Kings</span></label>
+    <label for="busamr-SAS" class="chip mr-tc" style="--c-l:#2A2E33;--c-lr:42,46,51;--c-d:#C4CED4;--c-dr:196,206,212" title="San Antonio Spurs"><span class="mr-logo lg-SAS"></span><span class="mr-sr">San Antonio Spurs</span></label>
+    <label for="busamr-TOR" class="chip mr-tc" style="--c-l:#CE1141;--c-lr:206,17,65;--c-d:#FF5F79;--c-dr:255,95,121" title="Toronto Raptors"><span class="mr-logo lg-TOR"></span><span class="mr-sr">Toronto Raptors</span></label>
+    <label for="busamr-UTA" class="chip mr-tc" style="--c-l:#002B5C;--c-lr:0,43,92;--c-d:#F9A01B;--c-dr:249,160,27" title="Utah Jazz"><span class="mr-logo lg-UTA"></span><span class="mr-sr">Utah Jazz</span></label>
+    <label for="busamr-WAS" class="chip mr-tc" style="--c-l:#002B5C;--c-lr:0,43,92;--c-d:#F05A72;--c-dr:240,90,114" title="Washington Wizards"><span class="mr-logo lg-WAS"></span><span class="mr-sr">Washington Wizards</span></label>
+  </div>
+
+  <div class="mr-list">
+  <div class="mr-blk t-ATL mr-tc" style="--c-l:#C8102E;--c-lr:200,16,46;--c-d:#FF6B6E;--c-dr:255,107,110">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-ATL"></span></span><h3>Atlanta Hawks</h3><em>6 num&eacute;ros</em></div>
+    <div class="mr-j"><span class="mr-num">9</span><div class="mr-who"><p class="mr-p"><b>Bob Pettit</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">21</span><div class="mr-who"><p class="mr-p"><b>Dominique Wilkins</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">23</span><div class="mr-who"><p class="mr-p"><b>Lou Hudson</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">40</span><div class="mr-who"><p class="mr-p"><b>Jason Collier</b></p><span class="mr-n">Jamais officiellement retir&#233; mais plus attribu&#233; &#224; un joueur</span></div></div>
+    <div class="mr-j"><span class="mr-num">44</span><div class="mr-who"><p class="mr-p"><b>Pete Maravich</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">55</span><div class="mr-who"><p class="mr-p"><b>Dikembe Mutombo</b></p></div></div>
+  </div>
+  <div class="mr-blk t-BOS mr-tc" style="--c-l:#007A33;--c-lr:0,122,51;--c-d:#3FCB78;--c-dr:63,203,120">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-BOS"></span></span><h3>Boston Celtics</h3><em>23 num&eacute;ros</em></div>
+    <div class="mr-j"><span class="mr-num">00</span><div class="mr-who"><p class="mr-p"><b>Robert Parish</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">1</span><div class="mr-who"><p class="mr-p"><b>Walter Brown</b><span class="mr-tag">hommage</span></p><span class="mr-n">En tant que fondateur de la franchise</span></div></div>
+    <div class="mr-j"><span class="mr-num">2</span><div class="mr-who"><p class="mr-p"><b>Arnold &#171; Red &#187; Auerbach</b></p><span class="mr-n">En m&#233;moire de son r&#244;le de n&#176;2 de la franchise derri&#232;re Walter Brown</span></div></div>
+    <div class="mr-j"><span class="mr-num">3</span><div class="mr-who"><p class="mr-p"><b>Dennis Johnson</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">5</span><div class="mr-who"><p class="mr-p"><b>Kevin Garnett</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">6</span><div class="mr-who"><p class="mr-p"><b>Bill Russell</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">10</span><div class="mr-who"><p class="mr-p"><b>Jo Jo White</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">14</span><div class="mr-who"><p class="mr-p"><b>Bob Cousy</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">15</span><div class="mr-who"><p class="mr-p"><b>Tom Heinsohn</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">16</span><div class="mr-who"><p class="mr-p"><b>Tom &#171; Satch &#187; Sanders</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">17</span><div class="mr-who"><p class="mr-p"><b>John Havlicek</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">18</span><div class="mr-who"><p class="mr-p"><b>Dave Cowens</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">19</span><div class="mr-who"><p class="mr-p"><b>Don Nelson</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">21</span><div class="mr-who"><p class="mr-p"><b>Bill Sharman</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">22</span><div class="mr-who"><p class="mr-p"><b>Ed Macauley</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">23</span><div class="mr-who"><p class="mr-p"><b>Frank Ramsey</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">24</span><div class="mr-who"><p class="mr-p"><b>Sam Jones</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">25</span><div class="mr-who"><p class="mr-p"><b>K.C. Jones</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">31</span><div class="mr-who"><p class="mr-p"><b>Cedric Maxwell</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">32</span><div class="mr-who"><p class="mr-p"><b>Kevin McHale</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">33</span><div class="mr-who"><p class="mr-p"><b>Larry Bird</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">34</span><div class="mr-who"><p class="mr-p"><b>Paul Pierce</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">35</span><div class="mr-who"><p class="mr-p"><b>Reggie Lewis</b></p></div></div>
+  </div>
+  <div class="mr-blk t-BKN mr-tc" style="--c-l:#1A1A1A;--c-lr:26,26,26;--c-d:#E8EAED;--c-dr:232,234,237">
+    <div class="mr-grp"><span class="chip-dark"><span class="mr-logo lg-BKN"></span></span><h3>Brooklyn Nets</h3><em>9 num&eacute;ros</em></div>
+    <div class="mr-j"><span class="mr-num">3</span><div class="mr-who"><p class="mr-p"><b>Dra&#382;en Petrovi&#263;</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">4</span><div class="mr-who"><p class="mr-p"><b>Wendell Ladner</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">5</span><div class="mr-who"><p class="mr-p"><b>Jason Kidd</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">15</span><div class="mr-who"><p class="mr-p"><b>Vince Carter</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">23</span><div class="mr-who"><p class="mr-p"><b>John Williamson</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">25</span><div class="mr-who"><p class="mr-p"><b>Bill Melchionni</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">32</span><div class="mr-who"><p class="mr-p"><b>Julius Erving</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">52</span><div class="mr-who"><p class="mr-p"><b>Buck Williams</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">72</span><div class="mr-who"><p class="mr-p"><b>The Notorious B.I.G.</b><span class="mr-tag">hommage</span></p><span class="mr-n">Rappeur de Brooklyn, en hommage &#224; sa carri&#232;re</span></div></div>
+  </div>
+  <div class="mr-blk t-CHA mr-tc" style="--c-l:#1D1160;--c-lr:29,17,96;--c-d:#3FC7D8;--c-dr:63,199,216">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-CHA"></span></span><h3>Charlotte Hornets</h3><em>1 num&eacute;ro</em></div>
+    <div class="mr-j"><span class="mr-num">13</span><div class="mr-who"><p class="mr-p"><b>Bobby Phills</b></p></div></div>
+  </div>
+  <div class="mr-blk t-CHI mr-tc" style="--c-l:#CE1141;--c-lr:206,17,65;--c-d:#FF5F79;--c-dr:255,95,121">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-CHI"></span></span><h3>Chicago Bulls</h3><em>5 num&eacute;ros</em></div>
+    <div class="mr-j"><span class="mr-num">1</span><div class="mr-who"><p class="mr-p"><b>Derrick Rose</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">4</span><div class="mr-who"><p class="mr-p"><b>Jerry Sloan</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">10</span><div class="mr-who"><p class="mr-p"><b>Bob Love</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">23</span><div class="mr-who"><p class="mr-p"><b>Michael Jordan</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">33</span><div class="mr-who"><p class="mr-p"><b>Scottie Pippen</b></p></div></div>
+  </div>
+  <div class="mr-blk t-CLE mr-tc" style="--c-l:#860038;--c-lr:134,0,56;--c-d:#FDBB30;--c-dr:253,187,48">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-CLE"></span></span><h3>Cleveland Cavaliers</h3><em>7 num&eacute;ros</em></div>
+    <div class="mr-j"><span class="mr-num">7</span><div class="mr-who"><p class="mr-p"><b>Bingo Smith</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">11</span><div class="mr-who"><p class="mr-p"><b>&#381;ydr&#363;nas Ilgauskas</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">22</span><div class="mr-who"><p class="mr-p"><b>Larry Nance</b></p><span class="mr-n">R&#233;attribu&#233; &#224; son fils Larry Nance Jr. &#224; son arriv&#233;e &#224; Cleveland</span></div></div>
+    <div class="mr-j"><span class="mr-num">25</span><div class="mr-who"><p class="mr-p"><b>Mark Price</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">34</span><div class="mr-who"><p class="mr-p"><b>Austin Carr</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">42</span><div class="mr-who"><p class="mr-p"><b>Nate Thurmond</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">43</span><div class="mr-who"><p class="mr-p"><b>Brad Daugherty</b></p></div></div>
+  </div>
+  <div class="mr-blk t-DAL mr-tc" style="--c-l:#00538C;--c-lr:0,83,140;--c-d:#5AA9E8;--c-dr:90,169,232">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-DAL"></span></span><h3>Dallas Mavericks</h3><em>6 num&eacute;ros</em></div>
+    <div class="mr-j"><span class="mr-num">12</span><div class="mr-who"><p class="mr-p"><b>Derek Harper</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">15</span><div class="mr-who"><p class="mr-p"><b>Brad Davis</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">22</span><div class="mr-who"><p class="mr-p"><b>Rolando Blackman</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">24</span><div class="mr-who"><p class="mr-p"><b>Kobe Bryant</b><span class="mr-tag">hommage</span></p><span class="mr-n">En hommage apr&#232;s son d&#233;c&#232;s</span></div></div>
+    <div class="mr-j"><span class="mr-num">24</span><div class="mr-who"><p class="mr-p"><b>Mark Aguirre</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">41</span><div class="mr-who"><p class="mr-p"><b>Dirk Nowitzki</b></p></div></div>
+  </div>
+  <div class="mr-blk t-DEN mr-tc" style="--c-l:#0E2240;--c-lr:14,34,64;--c-d:#FEC524;--c-dr:254,197,36">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-DEN"></span></span><h3>Denver Nuggets</h3><em>7 num&eacute;ros</em></div>
+    <div class="mr-j"><span class="mr-num">2</span><div class="mr-who"><p class="mr-p"><b>Alex English</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">12</span><div class="mr-who"><p class="mr-p"><b>Fat Lever</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">33</span><div class="mr-who"><p class="mr-p"><b>David Thompson</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">40</span><div class="mr-who"><p class="mr-p"><b>Byron Beck</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">44</span><div class="mr-who"><p class="mr-p"><b>Dan Issel</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">55</span><div class="mr-who"><p class="mr-p"><b>Dikembe Mutombo</b></p></div></div>
+    <div class="mr-j"><span class="mr-num is-long">432</span><div class="mr-who"><p class="mr-p"><b>Doug Moe</b><span class="mr-tag">entra&#238;neur</span></p><span class="mr-n">Nombre de victoires en saison r&#233;guli&#232;re avec les Nuggets en tant qu'entra&#238;neur</span></div></div>
+  </div>
+  <div class="mr-blk t-DET mr-tc" style="--c-l:#C8102E;--c-lr:200,16,46;--c-d:#FF6B7E;--c-dr:255,107,126">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-DET"></span></span><h3>Detroit Pistons</h3><em>11 num&eacute;ros</em></div>
+    <div class="mr-j"><span class="mr-num">1</span><div class="mr-who"><p class="mr-p"><b>Chauncey Billups</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">2</span><div class="mr-who"><p class="mr-p"><b>Chuck Daly</b><span class="mr-tag">entra&#238;neur</span></p><span class="mr-n">Nombre de titres NBA remport&#233;s en tant qu'entra&#238;neur</span></div></div>
+    <div class="mr-j"><span class="mr-num">3</span><div class="mr-who"><p class="mr-p"><b>Ben Wallace</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">4</span><div class="mr-who"><p class="mr-p"><b>Joe Dumars</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">10</span><div class="mr-who"><p class="mr-p"><b>Dennis Rodman</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">11</span><div class="mr-who"><p class="mr-p"><b>Isiah Thomas</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">15</span><div class="mr-who"><p class="mr-p"><b>Vinnie Johnson</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">16</span><div class="mr-who"><p class="mr-p"><b>Bob Lanier</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">21</span><div class="mr-who"><p class="mr-p"><b>Dave Bing</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">32</span><div class="mr-who"><p class="mr-p"><b>Richard Hamilton</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">40</span><div class="mr-who"><p class="mr-p"><b>Bill Laimbeer</b></p></div></div>
+  </div>
+  <div class="mr-blk t-GSW mr-tc" style="--c-l:#1D428A;--c-lr:29,66,138;--c-d:#FFC72C;--c-dr:255,199,44">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-GSW"></span></span><h3>Golden State Warriors</h3><em>7 num&eacute;ros</em></div>
+    <div class="mr-j"><span class="mr-num">9</span><div class="mr-who"><p class="mr-p"><b>Andre Iguodala</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">13</span><div class="mr-who"><p class="mr-p"><b>Wilt Chamberlain</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">14</span><div class="mr-who"><p class="mr-p"><b>Tom Meschery</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">16</span><div class="mr-who"><p class="mr-p"><b>Al Attles</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">17</span><div class="mr-who"><p class="mr-p"><b>Chris Mullin</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">24</span><div class="mr-who"><p class="mr-p"><b>Rick Barry</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">42</span><div class="mr-who"><p class="mr-p"><b>Nate Thurmond</b></p></div></div>
+  </div>
+  <div class="mr-blk t-HOU mr-tc" style="--c-l:#CE1141;--c-lr:206,17,65;--c-d:#FF5F79;--c-dr:255,95,121">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-HOU"></span></span><h3>Houston Rockets</h3><em>7 num&eacute;ros</em></div>
+    <div class="mr-j"><span class="mr-num">11</span><div class="mr-who"><p class="mr-p"><b>Yao Ming</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">22</span><div class="mr-who"><p class="mr-p"><b>Clyde Drexler</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">23</span><div class="mr-who"><p class="mr-p"><b>Calvin Murphy</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">24</span><div class="mr-who"><p class="mr-p"><b>Moses Malone</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">34</span><div class="mr-who"><p class="mr-p"><b>Hakeem Olajuwon</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">44</span><div class="mr-who"><p class="mr-p"><b>Elvin Hayes</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">45</span><div class="mr-who"><p class="mr-p"><b>Rudy Tomjanovich</b></p></div></div>
+  </div>
+  <div class="mr-blk t-IND mr-tc" style="--c-l:#002D62;--c-lr:0,45,98;--c-d:#FDBB30;--c-dr:253,187,48">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-IND"></span></span><h3>Indiana Pacers</h3><em>5 num&eacute;ros</em></div>
+    <div class="mr-j"><span class="mr-num">30</span><div class="mr-who"><p class="mr-p"><b>George McGinnis</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">31</span><div class="mr-who"><p class="mr-p"><b>Reggie Miller</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">34</span><div class="mr-who"><p class="mr-p"><b>Mel Daniels</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">35</span><div class="mr-who"><p class="mr-p"><b>Roger Brown</b></p></div></div>
+    <div class="mr-j"><span class="mr-num is-long">529</span><div class="mr-who"><p class="mr-p"><b>Bob &#171; Slick &#187; Leonard</b><span class="mr-tag">entra&#238;neur</span></p><span class="mr-n">Nombre de victoires en tant qu'entra&#238;neur avec les Pacers</span></div></div>
+  </div>
+  <div class="mr-blk t-LAC mr-tc" style="--c-l:#C8102E;--c-lr:200,16,46;--c-d:#FF6B7E;--c-dr:255,107,126">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-LAC"></span></span><h3>Los Angeles Clippers</h3><em>0 num&eacute;ro</em></div>
+    <div class="mr-j"><span class="mr-num">&mdash;</span><div class="mr-who"><p class="mr-p"><b>Aucun maillot retir&eacute;</b></p><span class="mr-n">Seule franchise NBA dans ce cas : trop jeune, elle n&rsquo;a pas encore vu partir de joueur embl&eacute;matique.</span></div></div>
+  </div>
+  <div class="mr-blk t-LAL mr-tc" style="--c-l:#552583;--c-lr:85,37,131;--c-d:#FDB927;--c-dr:253,185,39">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-LAL"></span></span><h3>Los Angeles Lakers</h3><em>18 num&eacute;ros</em></div>
+    <div class="mr-j"><span class="mr-num">8</span><div class="mr-who"><p class="mr-p"><b>Kobe Bryant</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">13</span><div class="mr-who"><p class="mr-p"><b>Wilt Chamberlain</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">16</span><div class="mr-who"><p class="mr-p"><b>Pau Gasol</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">17</span><div class="mr-who"><p class="mr-p"><b>Jim Pollard</b><span class="mr-tag">hommage</span></p><span class="mr-n">Banni&#232;re d'honneur, &#232;re Minneapolis</span></div></div>
+    <div class="mr-j"><span class="mr-num">19</span><div class="mr-who"><p class="mr-p"><b>Vern Mikkelsen</b><span class="mr-tag">hommage</span></p><span class="mr-n">Banni&#232;re d'honneur, &#232;re Minneapolis</span></div></div>
+    <div class="mr-j"><span class="mr-num">21</span><div class="mr-who"><p class="mr-p"><b>Michael Cooper</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">22</span><div class="mr-who"><p class="mr-p"><b>Elgin Baylor</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">22</span><div class="mr-who"><p class="mr-p"><b>Slater Martin</b><span class="mr-tag">hommage</span></p><span class="mr-n">Banni&#232;re d'honneur, &#232;re Minneapolis</span></div></div>
+    <div class="mr-j"><span class="mr-num">24</span><div class="mr-who"><p class="mr-p"><b>Kobe Bryant</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">25</span><div class="mr-who"><p class="mr-p"><b>Gail Goodrich</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">32</span><div class="mr-who"><p class="mr-p"><b>Earvin &#171; Magic &#187; Johnson</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">33</span><div class="mr-who"><p class="mr-p"><b>Kareem Abdul-Jabbar</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">34</span><div class="mr-who"><p class="mr-p"><b>Clyde Lovellette</b><span class="mr-tag">hommage</span></p><span class="mr-n">Banni&#232;re d'honneur, &#232;re Minneapolis</span></div></div>
+    <div class="mr-j"><span class="mr-num">34</span><div class="mr-who"><p class="mr-p"><b>Shaquille O'Neal</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">42</span><div class="mr-who"><p class="mr-p"><b>James Worthy</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">44</span><div class="mr-who"><p class="mr-p"><b>Jerry West</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">52</span><div class="mr-who"><p class="mr-p"><b>Jamaal Wilkes</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">99</span><div class="mr-who"><p class="mr-p"><b>George Mikan</b></p></div></div>
+  </div>
+  <div class="mr-blk t-MEM mr-tc" style="--c-l:#4C6BA5;--c-lr:76,107,165;--c-d:#8FAEE0;--c-dr:143,174,224">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-MEM"></span></span><h3>Memphis Grizzlies</h3><em>3 num&eacute;ros</em></div>
+    <div class="mr-j"><span class="mr-num">9</span><div class="mr-who"><p class="mr-p"><b>Tony Allen</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">33</span><div class="mr-who"><p class="mr-p"><b>Marc Gasol</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">50</span><div class="mr-who"><p class="mr-p"><b>Zach Randolph</b></p></div></div>
+  </div>
+  <div class="mr-blk t-MIA mr-tc" style="--c-l:#98002E;--c-lr:152,0,46;--c-d:#F9A01B;--c-dr:249,160,27">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-MIA"></span></span><h3>Miami Heat</h3><em>8 num&eacute;ros</em></div>
+    <div class="mr-j"><span class="mr-num">1</span><div class="mr-who"><p class="mr-p"><b>Chris Bosh</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">3</span><div class="mr-who"><p class="mr-p"><b>Dwyane Wade</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">10</span><div class="mr-who"><p class="mr-p"><b>Tim Hardaway</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">13</span><div class="mr-who"><p class="mr-p"><b>Dan Marino</b></p><span class="mr-n">En l'honneur du joueur de football am&#233;ricain des Dolphins de Miami</span></div></div>
+    <div class="mr-j"><span class="mr-num">23</span><div class="mr-who"><p class="mr-p"><b>Michael Jordan</b><span class="mr-tag">hommage</span></p><span class="mr-n">En hommage &#224; sa carri&#232;re</span></div></div>
+    <div class="mr-j"><span class="mr-num">32</span><div class="mr-who"><p class="mr-p"><b>Shaquille O'Neal</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">33</span><div class="mr-who"><p class="mr-p"><b>Alonzo Mourning</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">40</span><div class="mr-who"><p class="mr-p"><b>Udonis Haslem</b></p></div></div>
+  </div>
+  <div class="mr-blk t-MIL mr-tc" style="--c-l:#00471B;--c-lr:0,71,27;--c-d:#4FBF6E;--c-dr:79,191,110">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-MIL"></span></span><h3>Milwaukee Bucks</h3><em>9 num&eacute;ros</em></div>
+    <div class="mr-j"><span class="mr-num">1</span><div class="mr-who"><p class="mr-p"><b>Oscar Robertson</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">2</span><div class="mr-who"><p class="mr-p"><b>Junior Bridgeman</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">4</span><div class="mr-who"><p class="mr-p"><b>Sidney Moncrief</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">8</span><div class="mr-who"><p class="mr-p"><b>Marques Johnson</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">10</span><div class="mr-who"><p class="mr-p"><b>Bob Dandridge</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">14</span><div class="mr-who"><p class="mr-p"><b>Jon McGlocklin</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">16</span><div class="mr-who"><p class="mr-p"><b>Bob Lanier</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">32</span><div class="mr-who"><p class="mr-p"><b>Brian Winters</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">33</span><div class="mr-who"><p class="mr-p"><b>Kareem Abdul-Jabbar</b></p></div></div>
+  </div>
+  <div class="mr-blk t-MIN mr-tc" style="--c-l:#0C2340;--c-lr:12,35,64;--c-d:#8FD44A;--c-dr:143,212,74">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-MIN"></span></span><h3>Minnesota Timberwolves</h3><em>1 num&eacute;ro</em></div>
+    <div class="mr-j"><span class="mr-num">2</span><div class="mr-who"><p class="mr-p"><b>Malik Sealy</b></p></div></div>
+  </div>
+  <div class="mr-blk t-NOP mr-tc" style="--c-l:#0C2340;--c-lr:12,35,64;--c-d:#D4B876;--c-dr:212,184,118">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-NOP"></span></span><h3>New Orleans Pelicans</h3><em>2 num&eacute;ros</em></div>
+    <div class="mr-j"><span class="mr-num">6</span><div class="mr-who"><p class="mr-p"><b>Les fans</b><span class="mr-tag">fans</span></p><span class="mr-n">Le sixi&#232;me homme</span></div></div>
+    <div class="mr-j"><span class="mr-num">7</span><div class="mr-who"><p class="mr-p"><b>Pete Maravich</b></p><span class="mr-n">Star des Jazz de La Nouvelle-Orl&#233;ans et de LSU, honor&#233; au premier match des Hornets en Louisiane</span></div></div>
+  </div>
+  <div class="mr-blk t-NYK mr-tc" style="--c-l:#0057A8;--c-lr:0,87,168;--c-d:#F58426;--c-dr:245,132,38">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-NYK"></span></span><h3>New York Knicks</h3><em>9 num&eacute;ros</em></div>
+    <div class="mr-j"><span class="mr-num">10</span><div class="mr-who"><p class="mr-p"><b>Walt Frazier</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">12</span><div class="mr-who"><p class="mr-p"><b>Dick Barnett</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">15</span><div class="mr-who"><p class="mr-p"><b>Dick McGuire</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">15</span><div class="mr-who"><p class="mr-p"><b>Earl Monroe</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">19</span><div class="mr-who"><p class="mr-p"><b>Willis Reed</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">22</span><div class="mr-who"><p class="mr-p"><b>Dave DeBusschere</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">24</span><div class="mr-who"><p class="mr-p"><b>Bill Bradley</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">33</span><div class="mr-who"><p class="mr-p"><b>Patrick Ewing</b></p></div></div>
+    <div class="mr-j"><span class="mr-num is-long">613</span><div class="mr-who"><p class="mr-p"><b>Red Holzman</b><span class="mr-tag">entra&#238;neur</span></p><span class="mr-n">Nombre de victoires en tant qu'entra&#238;neur avec les Knicks</span></div></div>
+  </div>
+  <div class="mr-blk t-OKC mr-tc" style="--c-l:#007AC1;--c-lr:0,122,193;--c-d:#4FB0E8;--c-dr:79,176,232">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-OKC"></span></span><h3>Oklahoma City Thunder</h3><em>8 num&eacute;ros</em></div>
+    <div class="mr-j"><span class="mr-num">1</span><div class="mr-who"><p class="mr-p"><b>Gus Williams</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">4</span><div class="mr-who"><p class="mr-p"><b>Nick Collison</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">10</span><div class="mr-who"><p class="mr-p"><b>Nate McMillan</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">19</span><div class="mr-who"><p class="mr-p"><b>Lenny Wilkens</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">24</span><div class="mr-who"><p class="mr-p"><b>Spencer Haywood</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">32</span><div class="mr-who"><p class="mr-p"><b>Fred Brown</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">40</span><div class="mr-who"><p class="mr-p"><b>Shawn Kemp</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">43</span><div class="mr-who"><p class="mr-p"><b>Jack Sikma</b></p></div></div>
+  </div>
+  <div class="mr-blk t-ORL mr-tc" style="--c-l:#0077C0;--c-lr:0,119,192;--c-d:#4FB0E8;--c-dr:79,176,232">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-ORL"></span></span><h3>Orlando Magic</h3><em>2 num&eacute;ros</em></div>
+    <div class="mr-j"><span class="mr-num">6</span><div class="mr-who"><p class="mr-p"><b>Les fans</b><span class="mr-tag">fans</span></p><span class="mr-n">Le sixi&#232;me homme</span></div></div>
+    <div class="mr-j"><span class="mr-num">32</span><div class="mr-who"><p class="mr-p"><b>Shaquille O'Neal</b></p></div></div>
+  </div>
+  <div class="mr-blk t-PHI mr-tc" style="--c-l:#0057A8;--c-lr:0,87,168;--c-d:#5AA9E8;--c-dr:90,169,232">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-PHI"></span></span><h3>Philadelphia 76ers</h3><em>9 num&eacute;ros</em></div>
+    <div class="mr-j"><span class="mr-num">2</span><div class="mr-who"><p class="mr-p"><b>Moses Malone</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">3</span><div class="mr-who"><p class="mr-p"><b>Allen Iverson</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">6</span><div class="mr-who"><p class="mr-p"><b>Julius Erving</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">10</span><div class="mr-who"><p class="mr-p"><b>Maurice Cheeks</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">13</span><div class="mr-who"><p class="mr-p"><b>Wilt Chamberlain</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">15</span><div class="mr-who"><p class="mr-p"><b>Hal Greer</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">24</span><div class="mr-who"><p class="mr-p"><b>Bobby Jones</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">32</span><div class="mr-who"><p class="mr-p"><b>Billy Cunningham</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">34</span><div class="mr-who"><p class="mr-p"><b>Charles Barkley</b></p></div></div>
+  </div>
+  <div class="mr-blk t-PHX mr-tc" style="--c-l:#1D1160;--c-lr:29,17,96;--c-d:#F07C2E;--c-dr:240,124,46">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-PHX"></span></span><h3>Phoenix Suns</h3><em>13 num&eacute;ros</em></div>
+    <div class="mr-j"><span class="mr-num">5</span><div class="mr-who"><p class="mr-p"><b>Dick Van Arsdale</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">6</span><div class="mr-who"><p class="mr-p"><b>Walter Davis</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">7</span><div class="mr-who"><p class="mr-p"><b>Kevin Johnson</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">9</span><div class="mr-who"><p class="mr-p"><b>Dan Majerle</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">13</span><div class="mr-who"><p class="mr-p"><b>Steve Nash</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">24</span><div class="mr-who"><p class="mr-p"><b>Tom Chambers</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">31</span><div class="mr-who"><p class="mr-p"><b>Shawn Marion</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">32</span><div class="mr-who"><p class="mr-p"><b>Amar'e Stoudemire</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">33</span><div class="mr-who"><p class="mr-p"><b>Alvan Adams</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">34</span><div class="mr-who"><p class="mr-p"><b>Charles Barkley</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">42</span><div class="mr-who"><p class="mr-p"><b>Connie Hawkins</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">44</span><div class="mr-who"><p class="mr-p"><b>Paul Westphal</b></p></div></div>
+    <div class="mr-j"><span class="mr-num is-long">832</span><div class="mr-who"><p class="mr-p"><b>Cotton Fitzsimmons</b><span class="mr-tag">entra&#238;neur</span></p><span class="mr-n">Pour son nombre de victoires en tant qu'entra&#238;neur</span></div></div>
+  </div>
+  <div class="mr-blk t-POR mr-tc" style="--c-l:#C8102E;--c-lr:200,16,46;--c-d:#FF6B6E;--c-dr:255,107,110">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-POR"></span></span><h3>Portland Trail Blazers</h3><em>12 num&eacute;ros</em></div>
+    <div class="mr-j"><span class="mr-num">1</span><div class="mr-who"><p class="mr-p"><b>Larry Weinberg</b><span class="mr-tag">hommage</span></p><span class="mr-n">Propri&#233;taire</span></div></div>
+    <div class="mr-j"><span class="mr-num">13</span><div class="mr-who"><p class="mr-p"><b>David Twardzik</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">14</span><div class="mr-who"><p class="mr-p"><b>Lionel Hollins</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">15</span><div class="mr-who"><p class="mr-p"><b>Larry Steele</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">20</span><div class="mr-who"><p class="mr-p"><b>Maurice Lucas</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">22</span><div class="mr-who"><p class="mr-p"><b>Clyde Drexler</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">30</span><div class="mr-who"><p class="mr-p"><b>Bob Gross</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">30</span><div class="mr-who"><p class="mr-p"><b>Terry Porter</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">32</span><div class="mr-who"><p class="mr-p"><b>Bill Walton</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">36</span><div class="mr-who"><p class="mr-p"><b>Lloyd Neal</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">45</span><div class="mr-who"><p class="mr-p"><b>Geoff Petrie</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">77</span><div class="mr-who"><p class="mr-p"><b>Jack Ramsay</b><span class="mr-tag">entra&#238;neur</span></p><span class="mr-n">Entra&#238;neur des Blazers lors de l'ann&#233;e du titre en 1977</span></div></div>
+  </div>
+  <div class="mr-blk t-SAC mr-tc" style="--c-l:#5A2D81;--c-lr:90,45,129;--c-d:#A97FD8;--c-dr:169,127,216">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-SAC"></span></span><h3>Sacramento Kings</h3><em>11 num&eacute;ros</em></div>
+    <div class="mr-j"><span class="mr-num">1</span><div class="mr-who"><p class="mr-p"><b>Nate &#171; Tiny &#187; Archibald</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">2</span><div class="mr-who"><p class="mr-p"><b>Mitch Richmond</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">4</span><div class="mr-who"><p class="mr-p"><b>Chris Webber</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">6</span><div class="mr-who"><p class="mr-p"><b>Les fans</b><span class="mr-tag">fans</span></p><span class="mr-n">Le sixi&#232;me homme</span></div></div>
+    <div class="mr-j"><span class="mr-num">11</span><div class="mr-who"><p class="mr-p"><b>Bob Davies</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">12</span><div class="mr-who"><p class="mr-p"><b>Maurice Stokes</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">14</span><div class="mr-who"><p class="mr-p"><b>Oscar Robertson</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">16</span><div class="mr-who"><p class="mr-p"><b>Peja Stojakovi&#263;</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">21</span><div class="mr-who"><p class="mr-p"><b>Vlade Divac</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">27</span><div class="mr-who"><p class="mr-p"><b>Jack Twyman</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">44</span><div class="mr-who"><p class="mr-p"><b>Sam Lacey</b></p></div></div>
+  </div>
+  <div class="mr-blk t-SAS mr-tc" style="--c-l:#2A2E33;--c-lr:42,46,51;--c-d:#C4CED4;--c-dr:196,206,212">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-SAS"></span></span><h3>San Antonio Spurs</h3><em>10 num&eacute;ros</em></div>
+    <div class="mr-j"><span class="mr-num">00</span><div class="mr-who"><p class="mr-p"><b>Johnny Moore</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">6</span><div class="mr-who"><p class="mr-p"><b>Avery Johnson</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">9</span><div class="mr-who"><p class="mr-p"><b>Tony Parker</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">12</span><div class="mr-who"><p class="mr-p"><b>Bruce Bowen</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">13</span><div class="mr-who"><p class="mr-p"><b>James Silas</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">20</span><div class="mr-who"><p class="mr-p"><b>Manu Gin&#243;bili</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">21</span><div class="mr-who"><p class="mr-p"><b>Tim Duncan</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">32</span><div class="mr-who"><p class="mr-p"><b>Sean Elliott</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">44</span><div class="mr-who"><p class="mr-p"><b>George Gervin</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">50</span><div class="mr-who"><p class="mr-p"><b>David Robinson</b></p></div></div>
+  </div>
+  <div class="mr-blk t-TOR mr-tc" style="--c-l:#CE1141;--c-lr:206,17,65;--c-d:#FF5F79;--c-dr:255,95,121">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-TOR"></span></span><h3>Toronto Raptors</h3><em>1 num&eacute;ro</em></div>
+    <div class="mr-j"><span class="mr-num">15</span><div class="mr-who"><p class="mr-p"><b>Vince Carter</b></p></div></div>
+  </div>
+  <div class="mr-blk t-UTA mr-tc" style="--c-l:#002B5C;--c-lr:0,43,92;--c-d:#F9A01B;--c-dr:249,160,27">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-UTA"></span></span><h3>Utah Jazz</h3><em>9 num&eacute;ros</em></div>
+    <div class="mr-j"><span class="mr-num">1</span><div class="mr-who"><p class="mr-p"><b>Frank Layden</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">4</span><div class="mr-who"><p class="mr-p"><b>Adrian Dantley</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">7</span><div class="mr-who"><p class="mr-p"><b>Pete Maravich</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">12</span><div class="mr-who"><p class="mr-p"><b>John Stockton</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">14</span><div class="mr-who"><p class="mr-p"><b>Jeff Hornacek</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">32</span><div class="mr-who"><p class="mr-p"><b>Karl Malone</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">35</span><div class="mr-who"><p class="mr-p"><b>Darrell Griffith</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">53</span><div class="mr-who"><p class="mr-p"><b>Mark Eaton</b></p></div></div>
+    <div class="mr-j"><span class="mr-num is-long">1&#8239;221</span><div class="mr-who"><p class="mr-p"><b>Jerry Sloan</b><span class="mr-tag">entra&#238;neur</span></p><span class="mr-n">Nombre de victoires en tant qu'entra&#238;neur</span></div></div>
+  </div>
+  <div class="mr-blk t-WAS mr-tc" style="--c-l:#002B5C;--c-lr:0,43,92;--c-d:#F05A72;--c-dr:240,90,114">
+    <div class="mr-grp"><span class="chip"><span class="mr-logo lg-WAS"></span></span><h3>Washington Wizards</h3><em>5 num&eacute;ros</em></div>
+    <div class="mr-j"><span class="mr-num">10</span><div class="mr-who"><p class="mr-p"><b>Earl Monroe</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">11</span><div class="mr-who"><p class="mr-p"><b>Elvin Hayes</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">25</span><div class="mr-who"><p class="mr-p"><b>Gus Johnson</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">41</span><div class="mr-who"><p class="mr-p"><b>Wes Unseld</b></p></div></div>
+    <div class="mr-j"><span class="mr-num">45</span><div class="mr-who"><p class="mr-p"><b>Phil Chenier</b></p></div></div>
+  </div>
+  </div>
+
+  <p class="mr-note">
+    Seules les banni&egrave;res portant un <b>num&eacute;ro</b> sont list&eacute;es : les hommages
+    sans num&eacute;ro (Ted&nbsp;Turner &agrave; Atlanta, Phil&nbsp;Jackson &agrave; Chicago,
+    Chick&nbsp;Hearn aux Lakers&hellip;) n'y figurent pas. Certains num&eacute;ros ne sont pas
+    des num&eacute;ros de maillot mais un total de victoires d'entra&icirc;neur
+    (613&nbsp;Red&nbsp;Holzman, 1&nbsp;221&nbsp;Jerry&nbsp;Sloan&hellip;). Depuis 2022, le
+    <b>6 de Bill&nbsp;Russell</b> est retir&eacute; dans toute la ligue : aucun nouveau
+    joueur ne peut le porter. Liste &agrave; jour au 14 ao&ucirc;t 2026.
+  </p>
+  </div>
+</div>

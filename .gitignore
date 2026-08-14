@@ -1,0 +1,6 @@
+.DS_Store
+.claude/
+
+# Dump brut de l'article Wikipedia : sert au rebuild local, inutile en ligne.
+# `python3 parse_wiki.py --fetch` le retelecharge.
+source-wikipedia.txt

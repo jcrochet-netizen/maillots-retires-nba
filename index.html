@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Maillots retir&eacute;s en NBA &mdash; widget BasketUSA</title>
+<style>
+.busa-mr{
+  /* palette claire : neutres legerement froids, pour ne pas se battre
+     avec les 30 couleurs de franchise qui servent d'accent */
+  --mr-ground:#ffffff; --mr-surface:#f4f6f8; --mr-line:#e4e8ed;
+  --mr-ink:#15181d; --mr-ink2:#5b636f; --mr-ink3:#8b939f;
+  --mr-team:#15181d; --mr-team-rgb:21,24,29;
+  /* les logos NBA sont dessines pour un fond clair : sur fond sombre on les
+     pose sur une pastille claire, sinon les marques monochromes disparaissent */
+  --mr-crest-bg:none; --mr-crest-pad:0;
+
+  max-width:640px; margin:0 auto; background:var(--mr-ground); color:var(--mr-ink);
+  border:1px solid var(--mr-line); border-radius:14px; overflow:hidden;
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,
+    "Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.45; text-align:left;
+  -webkit-font-smoothing:antialiased;
+}
+.busa-mr *,.busa-mr *::before,.busa-mr *::after{box-sizing:border-box;}
+.busa-mr p,.busa-mr h2,.busa-mr h3{margin:0; padding:0;}
+
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .busa-mr:not([data-busa-theme="light"]){
+    --mr-ground:#101317; --mr-surface:#191d23; --mr-line:#272c34;
+    --mr-ink:#e9ecf0; --mr-ink2:#9ba3af; --mr-ink3:#6e7683;
+    /* accent neutre, quand aucune franchise n'est choisie : sans lui,
+       l'en-tete "Les 30 franchises" resterait noir sur noir */
+    --mr-team:#e9ecf0; --mr-team-rgb:233,236,240;
+    --mr-crest-bg:#eef1f5; --mr-crest-pad:.26rem;
+  }
+}
+:root[data-theme="dark"] .busa-mr:not([data-busa-theme="light"]){
+  --mr-ground:#101317; --mr-surface:#191d23; --mr-line:#272c34;
+  --mr-ink:#e9ecf0; --mr-ink2:#9ba3af; --mr-ink3:#6e7683;
+  --mr-team:#e9ecf0; --mr-team-rgb:233,236,240;
+  --mr-crest-bg:#eef1f5; --mr-crest-pad:.26rem;
+}
+
+/* --- en-tete --- */
+.busa-mr .mr-head{
+  display:flex; gap:.75rem 1rem; align-items:center; justify-content:space-between;
+  padding:.95rem 1rem .85rem; border-bottom:1px solid var(--mr-line);
+}
+.busa-mr .mr-id{display:flex; align-items:center; gap:.65rem; min-width:0;}
+.busa-mr .mr-idtxt{min-width:0;}
+.busa-mr .mr-eyebrow{
+  font-size:.62rem; font-weight:600; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--mr-ink3);
+}
+.busa-mr .mr-title{
+  font-size:1.1rem; font-weight:650; letter-spacing:-.015em; line-height:1.2;
+  color:var(--mr-ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.busa-mr .mr-count{
+  flex:none; text-align:right; font-size:.7rem; line-height:1.25; color:var(--mr-ink3);
+}
+.busa-mr .mr-count b{
+  display:block; font-size:1.05rem; font-weight:700; color:var(--mr-team);
+  font-variant-numeric:tabular-nums;
+}
+/* Hauteur des logos donnee en rem, jamais en %. Un "height:100%" sur un
+   element de grille ne se resout pas si la piste est en `auto` : le navigateur
+   retombe sur la hauteur intrinseque du SVG, qui deborde de la case
+   (Houston depassait de 20 px). */
+
+/* ecusson : logo fourni par le site, sinon monogramme aux couleurs du club */
+.busa-mr .mr-crest{
+  flex:none; display:grid; place-items:center;
+  width:2.4rem; height:2.4rem; border-radius:50%;
+  background:rgba(var(--mr-team-rgb),.11);
+  box-shadow:inset 0 0 0 1px rgba(var(--mr-team-rgb),.22);
+  font-size:.62rem; color:var(--mr-team); overflow:hidden;
+}
+.busa-mr .mr-crest img{width:100%; height:1.9rem; object-fit:contain; display:block;}
+.busa-mr .mr-mono{font-weight:750; pointer-events:none;}
+.busa-mr .mr-crest.has-logo{
+  background:var(--mr-crest-bg,none); box-shadow:none; padding:var(--mr-crest-pad,0);
+}
+/* logos servis uniquement en blanc : pastille foncee dans les deux themes */
+.busa-mr .mr-crest.has-logo.chip-dark{background:#15181d; padding:.26rem;}
+
+/* --- barre de filtres --- */
+.busa-mr .mr-bar{
+  display:flex; gap:.5rem; align-items:center;
+  padding:.6rem 1rem; border-bottom:1px solid var(--mr-line);
+}
+.busa-mr .mr-all{
+  flex:none; font:inherit; font-size:.78rem; font-weight:600; color:var(--mr-ink2);
+  background:var(--mr-surface); border:1px solid var(--mr-line); border-radius:999px;
+  padding:.34rem .8rem; cursor:pointer; transition:background .15s,color .15s;
+}
+.busa-mr .mr-all[aria-pressed="true"]{
+  background:rgba(var(--mr-team-rgb),.1); color:var(--mr-team);
+  border-color:rgba(var(--mr-team-rgb),.3);
+}
+.busa-mr .mr-search{position:relative; flex:1 1 auto; min-width:0; display:block;}
+.busa-mr .mr-search::before{
+  content:""; position:absolute; left:.7rem; top:50%; width:.62rem; height:.62rem;
+  margin-top:-.42rem; border:1.6px solid var(--mr-ink3); border-radius:50%;
+  pointer-events:none;
+}
+.busa-mr .mr-search::after{
+  content:""; position:absolute; left:1.22rem; top:50%; width:.34rem;
+  border-top:1.6px solid var(--mr-ink3); transform:rotate(45deg);
+  transform-origin:left center; pointer-events:none;
+}
+.busa-mr input[type="search"]{
+  -webkit-appearance:none; appearance:none; width:100%;
+  font:inherit; font-size:.82rem; color:var(--mr-ink);
+  background:var(--mr-surface); border:1px solid var(--mr-line); border-radius:9px;
+  padding:.4rem .7rem .4rem 1.75rem;
+}
+.busa-mr input[type="search"]::-webkit-search-cancel-button{cursor:pointer;}
+.busa-mr input[type="search"]::placeholder{color:var(--mr-ink3);}
+.busa-mr input[type="search"]:focus-visible,
+.busa-mr .mr-all:focus-visible,
+.busa-mr .mr-grid button:focus-visible{
+  outline:2px solid var(--mr-team); outline-offset:1px;
+}
+
+/* --- grille des 30 franchises --- */
+/* minmax(0,1fr) et non 1fr : la taille intrinseque des SVG deborderait la piste */
+.busa-mr .mr-grid{
+  display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:.15rem;
+  padding:.55rem .8rem .65rem; border-bottom:1px solid var(--mr-line);
+}
+.busa-mr .mr-grid button{
+  display:grid; place-items:center; height:2.55rem; padding:.28rem; min-width:0;
+  font:inherit; font-size:.56rem; color:var(--mr-ink2);
+  background:transparent; border:1px solid transparent; border-radius:9px;
+  cursor:pointer; transition:background .15s,border-color .15s,opacity .15s;
+}
+.busa-mr .mr-grid img{
+  width:100%; height:1.7rem; object-fit:contain; display:block; pointer-events:none;
+}
+/* quand une franchise est selectionnee, les 29 autres passent en retrait */
+.busa-mr .mr-grid.is-picked button{opacity:.45;}
+.busa-mr .mr-grid button:hover{background:var(--mr-surface); opacity:1;}
+.busa-mr .mr-grid button[aria-pressed="true"]{
+  opacity:1; background:rgba(var(--mr-team-rgb),.12);
+  border-color:rgba(var(--mr-team-rgb),.35);
+}
+/* pastille claire sous les logos en mode sombre, comme pour l'ecusson */
+.busa-mr .mr-grid button.chip{background:var(--mr-crest-bg,none); padding:.36rem;}
+.busa-mr .mr-grid button.chip-dark{background:#15181d; padding:.36rem;}
+.busa-mr .mr-grid button.chip-dark[aria-pressed="true"]{border-color:rgba(var(--mr-team-rgb),.55);}
+
+/* --- liste --- */
+.busa-mr .mr-list{
+  max-height:min(62vh,34rem); overflow-y:auto; overscroll-behavior:contain;
+  scrollbar-width:thin; scrollbar-color:var(--mr-line) transparent;
+}
+.busa-mr .mr-list::-webkit-scrollbar{width:8px;}
+.busa-mr .mr-list::-webkit-scrollbar-thumb{background:var(--mr-line); border-radius:4px;}
+
+/* en-tete de franchise, uniquement en vue "toutes les franchises" */
+.busa-mr .mr-grp{
+  position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:.5rem;
+  padding:.5rem 1rem .35rem; background:var(--mr-ground);
+}
+.busa-mr .mr-grp span{
+  flex:none; width:1.15rem; height:1.15rem; display:grid; place-items:center;
+  border-radius:3px;
+}
+.busa-mr .mr-grp img{width:100%; height:1rem; object-fit:contain; display:block;}
+.busa-mr .mr-grp span.chip{background:var(--mr-crest-bg,none);}
+.busa-mr .mr-grp span.chip-dark{background:#15181d; padding:1px;}
+.busa-mr .mr-grp h3{
+  font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--mr-team);
+}
+.busa-mr .mr-grp em{
+  margin-left:auto; font-style:normal; font-size:.68rem; color:var(--mr-ink3);
+  font-variant-numeric:tabular-nums;
+}
+
+.busa-mr .mr-j{
+  display:grid; grid-template-columns:2.65rem 1fr; align-items:center; gap:.7rem;
+  padding:.4rem 1rem; border-top:1px solid var(--mr-line);
+}
+.busa-mr .mr-grp + .mr-j{border-top:0;}
+.busa-mr .mr-num{
+  display:grid; place-items:center; height:1.85rem; border-radius:7px;
+  background:rgba(var(--mr-team-rgb),.12); color:var(--mr-team);
+  font-size:.95rem; font-weight:750; letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+}
+.busa-mr .mr-num.is-long{font-size:.72rem;}
+.busa-mr .mr-who{min-width:0;}
+.busa-mr .mr-p{
+  display:flex; align-items:baseline; gap:.4rem;
+  font-size:.9rem; font-weight:550; color:var(--mr-ink);
+}
+.busa-mr .mr-p b{
+  min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  font-weight:inherit;
+}
+.busa-mr .mr-n{
+  display:block; font-size:.72rem; line-height:1.35; color:var(--mr-ink3);
+}
+.busa-mr mark{background:rgba(var(--mr-team-rgb),.22); color:inherit; border-radius:3px;}
+
+.busa-mr .mr-tag{
+  flex:none; padding:.03rem .3rem;
+  font-size:.58rem; font-weight:650; letter-spacing:.05em; text-transform:uppercase;
+  color:var(--mr-ink2); background:var(--mr-surface);
+  border:1px solid var(--mr-line); border-radius:4px;
+}
+.busa-mr .mr-empty{
+  padding:2.2rem 1.5rem; text-align:center; color:var(--mr-ink3); font-size:.85rem;
+}
+.busa-mr .mr-empty b{display:block; color:var(--mr-ink2); font-size:.95rem; margin-bottom:.2rem;}
+
+/* --- note de bas de widget --- */
+.busa-mr .mr-note{
+  padding:.65rem 1rem .75rem; border-top:1px solid var(--mr-line);
+  background:var(--mr-surface);
+  font-size:.7rem; line-height:1.5; color:var(--mr-ink3);
+}
+.busa-mr .mr-note b{color:var(--mr-ink2); font-weight:600;}
+.busa-mr .mr-note a{color:inherit; text-decoration:underline;}
+
+.busa-mr .mr-sr{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+}
+
+/* mobile : 6 colonnes de logos au lieu de 10, le reste suit */
+@media (max-width:430px){
+  .busa-mr .mr-grid{grid-template-columns:repeat(6,minmax(0,1fr)); gap:.1rem;}
+  /* 6 colonnes = 5 rangees au lieu de 3 : on resserre les cases et la liste
+     pour que l'ensemble reste manoeuvrable sur un ecran de telephone */
+  .busa-mr .mr-grid button{height:2.25rem;}
+  .busa-mr .mr-grid img{height:1.5rem;}
+  .busa-mr .mr-list{max-height:min(55vh,30rem);}
+  .busa-mr .mr-title{font-size:1rem;}
+  .busa-mr .mr-p{font-size:.86rem;}
+  .busa-mr .mr-j{grid-template-columns:2.4rem 1fr; gap:.55rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  .busa-mr *{transition:none !important;}
+}
+</style>
+<style>
+  /* Ces regles passent APRES la feuille du widget : a specificite egale,
+     c'est la derniere qui gagne. Placees avant, elles seraient sans effet. */
+  html,body{height:100%;}
+  body{margin:0; background:transparent;}
+  /* le widget epouse l'iframe : seule la liste s'etire, tout le reste garde
+     sa taille, et la hauteur donnee a l'iframe suffit - pas de postMessage.
+     box-sizing car le reset du widget ne vise que ses descendants, pas lui :
+     sans lui, ses 2 px de bordure debordent des 100% et creent une barre de
+     defilement dans l'iframe. */
+  .busa-mr{
+    box-sizing:border-box;
+    max-width:none; width:100%; height:100%;
+    border:0; border-radius:0;
+    display:flex; flex-direction:column;
+  }
+  .busa-mr .mr-head,.busa-mr .mr-bar,.busa-mr .mr-grid,.busa-mr .mr-note{flex:none;}
+  .busa-mr .mr-list{flex:1 1 auto; min-height:0; max-height:none;}
+</style>
+</head>
+<body>
+<div class="busa-mr" id="busaMr">
+  <div class="mr-head">
+    <div class="mr-id">
+      <span class="mr-crest" id="mrCrest" aria-hidden="true">NBA</span>
+      <div class="mr-idtxt">
+        <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
+        <h2 class="mr-title" id="mrName">Les 30 franchises</h2>
+      </div>
+    </div>
+    <p class="mr-count"><b id="mrN">0</b><span id="mrNlbl">num&eacute;ros</span></p>
+  </div>
+
+  <div class="mr-bar">
+    <button type="button" class="mr-all" id="mrAll" aria-pressed="true">Toutes</button>
+    <label class="mr-search">
+      <span class="mr-sr">Rechercher un joueur</span>
+      <input type="search" id="mrQ" placeholder="Rechercher un joueur&hellip;"
+             autocomplete="off" spellcheck="false">
+    </label>
+  </div>
+
+  <div class="mr-grid" id="mrGrid" role="group" aria-label="Filtrer par franchise"></div>
+
+  <div class="mr-list" id="mrList" aria-live="polite"></div>
+
+  <p class="mr-note">
+    Seules les banni&egrave;res portant un <b>num&eacute;ro</b> sont list&eacute;es : les hommages
+    sans num&eacute;ro (Ted&nbsp;Turner &agrave; Atlanta, Phil&nbsp;Jackson &agrave; Chicago,
+    Chick&nbsp;Hearn aux Lakers&hellip;) n'y figurent pas. Certains num&eacute;ros ne sont pas
+    des num&eacute;ros de maillot mais un total de victoires d'entra&icirc;neur
+    (613&nbsp;Red&nbsp;Holzman, 1&nbsp;221&nbsp;Jerry&nbsp;Sloan&hellip;). Depuis 2022, le
+    <b>6 de Bill&nbsp;Russell</b> est retir&eacute; dans toute la ligue : aucun nouveau
+    joueur ne peut le porter. Liste &agrave; jour au 14 ao&ucirc;t 2026.
+  </p>
+</div>
+<script>
+(function(){
+  var TEAMS=[["ATL","Atlanta Hawks","Hawks","E","#C8102E","200,16,46","#FF6B6E","255,107,110","logos/ATL.svg",0],["BOS","Boston Celtics","Celtics","E","#007A33","0,122,51","#3FCB78","63,203,120","logos/BOS.svg",0],["BKN","Brooklyn Nets","Nets","E","#1A1A1A","26,26,26","#E8EAED","232,234,237","logos/BKN.svg",1],["CHA","Charlotte Hornets","Hornets","E","#1D1160","29,17,96","#3FC7D8","63,199,216","logos/CHA.svg",0],["CHI","Chicago Bulls","Bulls","E","#CE1141","206,17,65","#FF5F79","255,95,121","logos/CHI.svg",0],["CLE","Cleveland Cavaliers","Cavaliers","E","#860038","134,0,56","#FDBB30","253,187,48","logos/CLE.svg",0],["DAL","Dallas Mavericks","Mavericks","O","#00538C","0,83,140","#5AA9E8","90,169,232","logos/DAL.svg",0],["DEN","Denver Nuggets","Nuggets","O","#0E2240","14,34,64","#FEC524","254,197,36","logos/DEN.svg",0],["DET","Detroit Pistons","Pistons","E","#C8102E","200,16,46","#FF6B7E","255,107,126","logos/DET.svg",0],["GSW","Golden State Warriors","Warriors","O","#1D428A","29,66,138","#FFC72C","255,199,44","logos/GSW.svg",0],["HOU","Houston Rockets","Rockets","O","#CE1141","206,17,65","#FF5F79","255,95,121","logos/HOU.svg",0],["IND","Indiana Pacers","Pacers","E","#002D62","0,45,98","#FDBB30","253,187,48","logos/IND.svg",0],["LAC","Los Angeles Clippers","Clippers","O","#C8102E","200,16,46","#FF6B7E","255,107,126","logos/LAC.svg",0],["LAL","Los Angeles Lakers","Lakers","O","#552583","85,37,131","#FDB927","253,185,39","logos/LAL.svg",0],["MEM","Memphis Grizzlies","Grizzlies","O","#4C6BA5","76,107,165","#8FAEE0","143,174,224","logos/MEM.svg",0],["MIA","Miami Heat","Heat","E","#98002E","152,0,46","#F9A01B","249,160,27","logos/MIA.svg",0],["MIL","Milwaukee Bucks","Bucks","E","#00471B","0,71,27","#4FBF6E","79,191,110","logos/MIL.svg",0],["MIN","Minnesota Timberwolves","Timberwolves","O","#0C2340","12,35,64","#8FD44A","143,212,74","logos/MIN.svg",0],["NOP","New Orleans Pelicans","Pelicans","O","#0C2340","12,35,64","#D4B876","212,184,118","logos/NOP.svg",0],["NYK","New York Knicks","Knicks","E","#0057A8","0,87,168","#F58426","245,132,38","logos/NYK.svg",0],["OKC","Oklahoma City Thunder","Thunder","O","#007AC1","0,122,193","#4FB0E8","79,176,232","logos/OKC.svg",0],["ORL","Orlando Magic","Magic","E","#0077C0","0,119,192","#4FB0E8","79,176,232","logos/ORL.svg",0],["PHI","Philadelphia 76ers","76ers","E","#0057A8","0,87,168","#5AA9E8","90,169,232","logos/PHI.svg",0],["PHX","Phoenix Suns","Suns","O","#1D1160","29,17,96","#F07C2E","240,124,46","logos/PHX.svg",0],["POR","Portland Trail Blazers","Trail Blazers","O","#C8102E","200,16,46","#FF6B6E","255,107,110","logos/POR.svg",0],["SAC","Sacramento Kings","Kings","O","#5A2D81","90,45,129","#A97FD8","169,127,216","logos/SAC.svg",0],["SAS","San Antonio Spurs","Spurs","O","#2A2E33","42,46,51","#C4CED4","196,206,212","logos/SAS.svg",0],["TOR","Toronto Raptors","Raptors","E","#CE1141","206,17,65","#FF5F79","255,95,121","logos/TOR.svg",0],["UTA","Utah Jazz","Jazz","O","#002B5C","0,43,92","#F9A01B","249,160,27","logos/UTA.svg",0],["WAS","Washington Wizards","Wizards","E","#002B5C","0,43,92","#F05A72","240,90,114","logos/WAS.svg",0]];
+  var J={"ATL":[["9","Bob Pettit","","","bob pettit"],["21","Dominique Wilkins","","","dominique wilkins"],["23","Lou Hudson","","","lou hudson"],["40","Jason Collier","Jamais officiellement retir\u00e9 mais plus attribu\u00e9 \u00e0 un joueur","","jason collier"],["44","Pete Maravich","","","pete maravich"],["55","Dikembe Mutombo","","","dikembe mutombo"]],"BOS":[["00","Robert Parish","","","robert parish"],["1","Walter Brown","En tant que fondateur de la franchise","hommage","walter brown"],["2","Arnold \u00ab Red \u00bb Auerbach","En m\u00e9moire de son r\u00f4le de n\u00b02 de la franchise derri\u00e8re Walter Brown","","arnold \u00ab red \u00bb auerbach"],["3","Dennis Johnson","","","dennis johnson"],["5","Kevin Garnett","","","kevin garnett"],["6","Bill Russell","","","bill russell"],["10","Jo Jo White","","","jo jo white"],["14","Bob Cousy","","","bob cousy"],["15","Tom Heinsohn","","","tom heinsohn"],["16","Tom \u00ab Satch \u00bb Sanders","","","tom \u00ab satch \u00bb sanders"],["17","John Havlicek","","","john havlicek"],["18","Dave Cowens","","","dave cowens"],["19","Don Nelson","","","don nelson"],["21","Bill Sharman","","","bill sharman"],["22","Ed Macauley","","","ed macauley"],["23","Frank Ramsey","","","frank ramsey"],["24","Sam Jones","","","sam jones"],["25","K.C. Jones","","","k.c. jones"],["31","Cedric Maxwell","","","cedric maxwell"],["32","Kevin McHale","","","kevin mchale"],["33","Larry Bird","","","larry bird"],["34","Paul Pierce","","","paul pierce"],["35","Reggie Lewis","","","reggie lewis"]],"BKN":[["3","Dra\u017een Petrovi\u0107","","","drazen petrovic"],["4","Wendell Ladner","","","wendell ladner"],["5","Jason Kidd","","","jason kidd"],["15","Vince Carter","","","vince carter"],["23","John Williamson","","","john williamson"],["25","Bill Melchionni","","","bill melchionni"],["32","Julius Erving","","","julius erving"],["52","Buck Williams","","","buck williams"],["72","The Notorious B.I.G.","Rappeur de Brooklyn, en hommage \u00e0 sa carri\u00e8re","hommage","the notorious b.i.g."]],"CHA":[["13","Bobby Phills","","","bobby phills"]],"CHI":[["1","Derrick Rose","","","derrick rose"],["4","Jerry Sloan","","","jerry sloan"],["10","Bob Love","","","bob love"],["23","Michael Jordan","","","michael jordan"],["33","Scottie Pippen","","","scottie pippen"]],"CLE":[["7","Bingo Smith","","","bingo smith"],["11","\u017dydr\u016bnas Ilgauskas","","","zydrunas ilgauskas"],["22","Larry Nance","R\u00e9attribu\u00e9 \u00e0 son fils Larry Nance Jr. \u00e0 son arriv\u00e9e \u00e0 Cleveland","","larry nance"],["25","Mark Price","","","mark price"],["34","Austin Carr","","","austin carr"],["42","Nate Thurmond","","","nate thurmond"],["43","Brad Daugherty","","","brad daugherty"]],"DAL":[["12","Derek Harper","","","derek harper"],["15","Brad Davis","","","brad davis"],["22","Rolando Blackman","","","rolando blackman"],["24","Kobe Bryant","En hommage apr\u00e8s son d\u00e9c\u00e8s","hommage","kobe bryant"],["24","Mark Aguirre","","","mark aguirre"],["41","Dirk Nowitzki","","","dirk nowitzki"]],"DEN":[["2","Alex English","","","alex english"],["12","Fat Lever","","","fat lever"],["33","David Thompson","","","david thompson"],["40","Byron Beck","","","byron beck"],["44","Dan Issel","","","dan issel"],["55","Dikembe Mutombo","","","dikembe mutombo"],["432","Doug Moe","Nombre de victoires en saison r\u00e9guli\u00e8re avec les Nuggets en tant qu'entra\u00eeneur","coach","doug moe"]],"DET":[["1","Chauncey Billups","","","chauncey billups"],["2","Chuck Daly","Nombre de titres NBA remport\u00e9s en tant qu'entra\u00eeneur","coach","chuck daly"],["3","Ben Wallace","","","ben wallace"],["4","Joe Dumars","","","joe dumars"],["10","Dennis Rodman","","","dennis rodman"],["11","Isiah Thomas","","","isiah thomas"],["15","Vinnie Johnson","","","vinnie johnson"],["16","Bob Lanier","","","bob lanier"],["21","Dave Bing","","","dave bing"],["32","Richard Hamilton","","","richard hamilton"],["40","Bill Laimbeer","","","bill laimbeer"]],"GSW":[["9","Andre Iguodala","","","andre iguodala"],["13","Wilt Chamberlain","","","wilt chamberlain"],["14","Tom Meschery","","","tom meschery"],["16","Al Attles","","","al attles"],["17","Chris Mullin","","","chris mullin"],["24","Rick Barry","","","rick barry"],["42","Nate Thurmond","","","nate thurmond"]],"HOU":[["11","Yao Ming","","","yao ming"],["22","Clyde Drexler","","","clyde drexler"],["23","Calvin Murphy","","","calvin murphy"],["24","Moses Malone","","","moses malone"],["34","Hakeem Olajuwon","","","hakeem olajuwon"],["44","Elvin Hayes","","","elvin hayes"],["45","Rudy Tomjanovich","","","rudy tomjanovich"]],"IND":[["30","George McGinnis","","","george mcginnis"],["31","Reggie Miller","","","reggie miller"],["34","Mel Daniels","","","mel daniels"],["35","Roger Brown","","","roger brown"],["529","Bob \u00ab Slick \u00bb Leonard","Nombre de victoires en tant qu'entra\u00eeneur avec les Pacers","coach","bob \u00ab slick \u00bb leonard"]],"LAC":[],"LAL":[["8","Kobe Bryant","","","kobe bryant"],["13","Wilt Chamberlain","","","wilt chamberlain"],["16","Pau Gasol","","","pau gasol"],["17","Jim Pollard","Banni\u00e8re d'honneur, \u00e8re Minneapolis","hommage","jim pollard"],["19","Vern Mikkelsen","Banni\u00e8re d'honneur, \u00e8re Minneapolis","hommage","vern mikkelsen"],["21","Michael Cooper","","","michael cooper"],["22","Elgin Baylor","","","elgin baylor"],["22","Slater Martin","Banni\u00e8re d'honneur, \u00e8re Minneapolis","hommage","slater martin"],["24","Kobe Bryant","","","kobe bryant"],["25","Gail Goodrich","","","gail goodrich"],["32","Earvin \u00ab Magic \u00bb Johnson","","","earvin \u00ab magic \u00bb johnson"],["33","Kareem Abdul-Jabbar","","","kareem abdul-jabbar"],["34","Clyde Lovellette","Banni\u00e8re d'honneur, \u00e8re Minneapolis","hommage","clyde lovellette"],["34","Shaquille O'Neal","","","shaquille o'neal"],["42","James Worthy","","","james worthy"],["44","Jerry West","","","jerry west"],["52","Jamaal Wilkes","","","jamaal wilkes"],["99","George Mikan","","","george mikan"]],"MEM":[["9","Tony Allen","","","tony allen"],["33","Marc Gasol","","","marc gasol"],["50","Zach Randolph","","","zach randolph"]],"MIA":[["1","Chris Bosh","","","chris bosh"],["3","Dwyane Wade","","","dwyane wade"],["10","Tim Hardaway","","","tim hardaway"],["13","Dan Marino","En l'honneur du joueur de football am\u00e9ricain des Dolphins de Miami","","dan marino"],["23","Michael Jordan","En hommage \u00e0 sa carri\u00e8re","hommage","michael jordan"],["32","Shaquille O'Neal","","","shaquille o'neal"],["33","Alonzo Mourning","","","alonzo mourning"],["40","Udonis Haslem","","","udonis haslem"]],"MIL":[["1","Oscar Robertson","","","oscar robertson"],["2","Junior Bridgeman","","","junior bridgeman"],["4","Sidney Moncrief","","","sidney moncrief"],["8","Marques Johnson","","","marques johnson"],["10","Bob Dandridge","","","bob dandridge"],["14","Jon McGlocklin","","","jon mcglocklin"],["16","Bob Lanier","","","bob lanier"],["32","Brian Winters","","","brian winters"],["33","Kareem Abdul-Jabbar","","","kareem abdul-jabbar"]],"MIN":[["2","Malik Sealy","","","malik sealy"]],"NOP":[["6","Les fans","Le sixi\u00e8me homme","fans","les fans"],["7","Pete Maravich","Star des Jazz de La Nouvelle-Orl\u00e9ans et de LSU, honor\u00e9 au premier match des Hornets en Louisiane","","pete maravich"]],"NYK":[["10","Walt Frazier","","","walt frazier"],["12","Dick Barnett","","","dick barnett"],["15","Dick McGuire","","","dick mcguire"],["15","Earl Monroe","","","earl monroe"],["19","Willis Reed","","","willis reed"],["22","Dave DeBusschere","","","dave debusschere"],["24","Bill Bradley","","","bill bradley"],["33","Patrick Ewing","","","patrick ewing"],["613","Red Holzman","Nombre de victoires en tant qu'entra\u00eeneur avec les Knicks","coach","red holzman"]],"OKC":[["1","Gus Williams","","","gus williams"],["4","Nick Collison","","","nick collison"],["10","Nate McMillan","","","nate mcmillan"],["19","Lenny Wilkens","","","lenny wilkens"],["24","Spencer Haywood","","","spencer haywood"],["32","Fred Brown","","","fred brown"],["40","Shawn Kemp","","","shawn kemp"],["43","Jack Sikma","","","jack sikma"]],"ORL":[["6","Les fans","Le sixi\u00e8me homme","fans","les fans"],["32","Shaquille O'Neal","","","shaquille o'neal"]],"PHI":[["2","Moses Malone","","","moses malone"],["3","Allen Iverson","","","allen iverson"],["6","Julius Erving","","","julius erving"],["10","Maurice Cheeks","","","maurice cheeks"],["13","Wilt Chamberlain","","","wilt chamberlain"],["15","Hal Greer","","","hal greer"],["24","Bobby Jones","","","bobby jones"],["32","Billy Cunningham","","","billy cunningham"],["34","Charles Barkley","","","charles barkley"]],"PHX":[["5","Dick Van Arsdale","","","dick van arsdale"],["6","Walter Davis","","","walter davis"],["7","Kevin Johnson","","","kevin johnson"],["9","Dan Majerle","","","dan majerle"],["13","Steve Nash","","","steve nash"],["24","Tom Chambers","","","tom chambers"],["31","Shawn Marion","","","shawn marion"],["32","Amar'e Stoudemire","","","amar'e stoudemire"],["33","Alvan Adams","","","alvan adams"],["34","Charles Barkley","","","charles barkley"],["42","Connie Hawkins","","","connie hawkins"],["44","Paul Westphal","","","paul westphal"],["832","Cotton Fitzsimmons","Pour son nombre de victoires en tant qu'entra\u00eeneur","coach","cotton fitzsimmons"]],"POR":[["1","Larry Weinberg","Propri\u00e9taire","hommage","larry weinberg"],["13","David Twardzik","","","david twardzik"],["14","Lionel Hollins","","","lionel hollins"],["15","Larry Steele","","","larry steele"],["20","Maurice Lucas","","","maurice lucas"],["22","Clyde Drexler","","","clyde drexler"],["30","Bob Gross","","","bob gross"],["30","Terry Porter","","","terry porter"],["32","Bill Walton","","","bill walton"],["36","Lloyd Neal","","","lloyd neal"],["45","Geoff Petrie","","","geoff petrie"],["77","Jack Ramsay","Entra\u00eeneur des Blazers lors de l'ann\u00e9e du titre en 1977","coach","jack ramsay"]],"SAC":[["1","Nate \u00ab Tiny \u00bb Archibald","","","nate \u00ab tiny \u00bb archibald"],["2","Mitch Richmond","","","mitch richmond"],["4","Chris Webber","","","chris webber"],["6","Les fans","Le sixi\u00e8me homme","fans","les fans"],["11","Bob Davies","","","bob davies"],["12","Maurice Stokes","","","maurice stokes"],["14","Oscar Robertson","","","oscar robertson"],["16","Peja Stojakovi\u0107","","","peja stojakovic"],["21","Vlade Divac","","","vlade divac"],["27","Jack Twyman","","","jack twyman"],["44","Sam Lacey","","","sam lacey"]],"SAS":[["00","Johnny Moore","","","johnny moore"],["6","Avery Johnson","","","avery johnson"],["9","Tony Parker","","","tony parker"],["12","Bruce Bowen","","","bruce bowen"],["13","James Silas","","","james silas"],["20","Manu Gin\u00f3bili","","","manu ginobili"],["21","Tim Duncan","","","tim duncan"],["32","Sean Elliott","","","sean elliott"],["44","George Gervin","","","george gervin"],["50","David Robinson","","","david robinson"]],"TOR":[["15","Vince Carter","","","vince carter"]],"UTA":[["1","Frank Layden","","","frank layden"],["4","Adrian Dantley","","","adrian dantley"],["7","Pete Maravich","","","pete maravich"],["12","John Stockton","","","john stockton"],["14","Jeff Hornacek","","","jeff hornacek"],["32","Karl Malone","","","karl malone"],["35","Darrell Griffith","","","darrell griffith"],["53","Mark Eaton","","","mark eaton"],["1221","Jerry Sloan","Nombre de victoires en tant qu'entra\u00eeneur","coach","jerry sloan"]],"WAS":[["10","Earl Monroe","","","earl monroe"],["11","Elvin Hayes","","","elvin hayes"],["25","Gus Johnson","","","gus johnson"],["41","Wes Unseld","","","wes unseld"],["45","Phil Chenier","","","phil chenier"]]};
+
+  var root=document.getElementById('busaMr');
+  if(!root||root.dataset.mrReady)return;
+  root.dataset.mrReady='1';
+
+  var grid=document.getElementById('mrGrid'), list=document.getElementById('mrList');
+  var allBtn=document.getElementById('mrAll'), q=document.getElementById('mrQ');
+  var current='';          // tricode selectionne, '' = toutes les franchises
+  var query='';            // recherche en cours, prioritaire sur la franchise
+
+  function idx(tri){for(var i=0;i<TEAMS.length;i++){if(TEAMS[i][0]===tri)return i;}return -1;}
+
+  function isDark(){
+    var de=document.documentElement;
+    if(root.getAttribute('data-busa-theme')==='light') return false;
+    if(de.getAttribute('data-theme')==='dark') return true;
+    if(de.getAttribute('data-theme')==='light') return false;
+    return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+
+  // couleur d'accent : celle de la franchise choisie, sinon le neutre du widget
+  function couleurs(t,dark){
+    if(!t) return dark?['#e9ecf0','233,236,240']:['#15181d','21,24,29'];
+    return dark?[t[6],t[7]]:[t[4],t[5]];
+  }
+
+  function accent(el,t){
+    var c=couleurs(t,isDark());
+    el.style.setProperty('--mr-team',c[0]);
+    el.style.setProperty('--mr-team-rgb',c[1]);
+  }
+
+  function logo(t,cls){
+    // le logo peut manquer ou ne pas charger : on retombe sur le tricode
+    if(!t[8]) return null;
+    var img=new Image();
+    img.alt=''; img.loading='lazy'; img.decoding='async'; img.src=t[8];
+    if(cls) img.className=cls;
+    return img;
+  }
+
+  function monogramme(t){
+    var s=document.createElement('span');
+    s.className='mr-mono'; s.textContent=t[0];
+    return s;
+  }
+
+  // --- grille des 30 franchises ---
+  TEAMS.forEach(function(t){
+    var b=document.createElement('button');
+    b.type='button'; b.setAttribute('data-t',t[0]);
+    b.setAttribute('aria-pressed','false');
+    b.setAttribute('aria-label',t[1]); b.title=t[1];
+    var img=logo(t);
+    if(img){
+      b.className=t[9]?'chip-dark':'chip';
+      img.onerror=function(){b.className=''; b.textContent=''; b.appendChild(monogramme(t));};
+      b.appendChild(img);
+    } else {
+      b.appendChild(monogramme(t));
+    }
+    grid.appendChild(b);
+  });
+
+  function texteAvecMarque(txt,cle){
+    // surligne la portion trouvee, en comparant sur la version sans accents.
+    // "Petrovic" et "Petrovi\u0107" ont la meme longueur : les index se
+    // reportent tels quels. Par prudence on ne surligne pas si ce n'est pas le cas.
+    var frag=document.createDocumentFragment();
+    var p=query?cle.indexOf(query):-1;
+    if(p<0||txt.length!==cle.length){
+      frag.appendChild(document.createTextNode(txt));
+      return frag;
+    }
+    frag.appendChild(document.createTextNode(txt.slice(0,p)));
+    var m=document.createElement('mark');
+    m.textContent=txt.slice(p,p+query.length);
+    frag.appendChild(m);
+    frag.appendChild(document.createTextNode(txt.slice(p+query.length)));
+    return frag;
+  }
+
+  var LIBELLES={coach:'entra\u00eeneur',hommage:'hommage',fans:'fans'};
+
+  function ligne(m){
+    var row=document.createElement('div'); row.className='mr-j';
+    var n=document.createElement('span');
+    n.className='mr-num'+(m[0].length>2?' is-long':'');
+    n.textContent=m[0].length>3?m[0].slice(0,-3)+'\u202f'+m[0].slice(-3):m[0];
+    row.appendChild(n);
+
+    var who=document.createElement('div'); who.className='mr-who';
+    var p=document.createElement('p'); p.className='mr-p';
+    var b=document.createElement('b'); b.appendChild(texteAvecMarque(m[1],m[4]));
+    p.appendChild(b);
+    if(LIBELLES[m[3]]){
+      var tag=document.createElement('span');
+      tag.className='mr-tag'; tag.textContent=LIBELLES[m[3]];
+      p.appendChild(tag);
+    }
+    who.appendChild(p);
+    if(m[2]){
+      var note=document.createElement('span'); note.className='mr-n'; note.textContent=m[2];
+      who.appendChild(note);
+    }
+    row.appendChild(who);
+    return row;
+  }
+
+  function groupe(t,maillots){
+    var frag=document.createDocumentFragment();
+    var h=document.createElement('div'); h.className='mr-grp';
+    accent(h,t);
+    var s=document.createElement('span');
+    var img=logo(t);
+    if(img){s.className=t[9]?'chip-dark':'chip'; s.appendChild(img);}
+    h.appendChild(s);
+    var titre=document.createElement('h3'); titre.textContent=t[1]; h.appendChild(titre);
+    var cpt=document.createElement('em');
+    cpt.textContent=maillots.length+(maillots.length>1?' num\u00e9ros':' num\u00e9ro');
+    h.appendChild(cpt);
+    frag.appendChild(h);
+    maillots.forEach(function(m){
+      var r=ligne(m); accent(r,t); frag.appendChild(r);
+    });
+    return frag;
+  }
+
+  function vide(titre,txt){
+    var d=document.createElement('div'); d.className='mr-empty';
+    var b=document.createElement('b'); b.textContent=titre; d.appendChild(b);
+    d.appendChild(document.createTextNode(txt));
+    return d;
+  }
+
+  function rendu(){
+    var t=current?TEAMS[idx(current)]:null;
+    accent(root,t);
+
+    // en-tete
+    var crest=document.getElementById('mrCrest');
+    var repli=function(txt){
+      crest.className='mr-crest'; crest.textContent='';
+      var s=document.createElement('span');
+      s.className='mr-mono'; s.textContent=txt;
+      crest.appendChild(s);
+    };
+    crest.className='mr-crest'; crest.textContent='';
+    if(t&&t[8]){
+      var img=logo(t);
+      img.onerror=function(){repli(t[0]);};
+      crest.className='mr-crest has-logo'+(t[9]?' chip-dark':'');
+      crest.appendChild(img);
+    } else {
+      repli(t?t[0]:'NBA');
+    }
+    document.getElementById('mrName').textContent=
+      query?'R\u00e9sultats pour \u00ab\u202f'+q.value.trim()+'\u202f\u00bb'
+           :(t?t[1]:'Les 30 franchises');
+
+    // etat des filtres
+    allBtn.setAttribute('aria-pressed',(!current&&!query)?'true':'false');
+    grid.className='mr-grid'+(current?' is-picked':'');
+    var boutons=grid.children;
+    for(var i=0;i<boutons.length;i++){
+      boutons[i].setAttribute('aria-pressed',
+        boutons[i].getAttribute('data-t')===current?'true':'false');
+    }
+
+    // corps
+    list.textContent='';
+    var total=0;
+    TEAMS.forEach(function(eq){
+      if(!query&&current&&eq[0]!==current) return;
+      var maillots=J[eq[0]].filter(function(m){
+        return !query||m[4].indexOf(query)>=0;
+      });
+      if(!maillots.length) return;
+      total+=maillots.length;
+      // en vue franchise unique, le nom est deja dans l'en-tete
+      if(!query&&current){
+        maillots.forEach(function(m){var r=ligne(m); accent(r,eq); list.appendChild(r);});
+      } else {
+        list.appendChild(groupe(eq,maillots));
+      }
+    });
+
+    if(!total){
+      if(query){
+        list.appendChild(vide('Aucun r\u00e9sultat',
+          'Aucun joueur ne correspond \u00e0 cette recherche.'));
+      } else {
+        list.appendChild(vide('Aucun maillot retir\u00e9',
+          'Les Clippers sont la seule franchise NBA \u00e0 n\u2019avoir retir\u00e9 '+
+          'aucun num\u00e9ro : trop jeune, elle n\u2019a pas encore vu partir '+
+          'de joueur embl\u00e9matique.'));
+      }
+    }
+    document.getElementById('mrN').textContent=total;
+    document.getElementById('mrNlbl').textContent=
+      query?(total>1?'r\u00e9sultats':'r\u00e9sultat')
+           :(total>1?'num\u00e9ros':'num\u00e9ro');
+    list.scrollTop=0;
+  }
+
+  // --- interactions ---
+  grid.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('button'):null;
+    if(!b||!grid.contains(b))return;
+    var tri=b.getAttribute('data-t');
+    current=(current===tri)?'':tri;
+    query=''; q.value='';
+    rendu();
+  });
+
+  allBtn.addEventListener('click',function(){
+    current=''; query=''; q.value=''; rendu();
+  });
+
+  var minuteur;
+  q.addEventListener('input',function(){
+    clearTimeout(minuteur);
+    minuteur=setTimeout(function(){
+      // recherche sans accents ni casse : "petrovic" trouve Petrovi\u0107
+      var v=q.value.trim().toLowerCase();
+      v=v.normalize?v.normalize('NFD').replace(/[\u0300-\u036f]/g,''):v;
+      query=v.length>=2?v:'';
+      rendu();
+    },140);
+  });
+
+  // ouvre directement sur une franchise : ?team=LAL dans l'iframe,
+  // #LAL quand le widget est colle dans la page
+  function depuisURL(){
+    var p=/[?&]team=([A-Za-z]{3})/.exec(location.search);
+    var h=(p?p[1]:(location.hash||'').replace('#','')).toUpperCase();
+    if(idx(h)>=0&&h!==current){current=h; query=''; q.value=''; rendu();}
+  }
+  window.addEventListener('hashchange',depuisURL);
+
+  if(window.matchMedia){
+    var mq=window.matchMedia('(prefers-color-scheme: dark)');
+    var maj=function(){rendu();};
+    if(mq.addEventListener) mq.addEventListener('change',maj);
+    else if(mq.addListener) mq.addListener(maj);
+  }
+
+  rendu();
+  depuisURL();
+})();
+</script>
+</body>
+</html>

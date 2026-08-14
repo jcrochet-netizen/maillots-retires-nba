@@ -1,0 +1,1629 @@
+{
+ "ATL": [
+  {
+   "n": "9",
+   "p": "Bob Pettit",
+   "note": "",
+   "c": "",
+   "k": "bob pettit"
+  },
+  {
+   "n": "21",
+   "p": "Dominique Wilkins",
+   "note": "",
+   "c": "",
+   "k": "dominique wilkins"
+  },
+  {
+   "n": "23",
+   "p": "Lou Hudson",
+   "note": "",
+   "c": "",
+   "k": "lou hudson"
+  },
+  {
+   "n": "40",
+   "p": "Jason Collier",
+   "note": "Jamais officiellement retiré mais plus attribué à un joueur",
+   "c": "",
+   "k": "jason collier"
+  },
+  {
+   "n": "44",
+   "p": "Pete Maravich",
+   "note": "",
+   "c": "",
+   "k": "pete maravich"
+  },
+  {
+   "n": "55",
+   "p": "Dikembe Mutombo",
+   "note": "",
+   "c": "",
+   "k": "dikembe mutombo"
+  }
+ ],
+ "BOS": [
+  {
+   "n": "00",
+   "p": "Robert Parish",
+   "note": "",
+   "c": "",
+   "k": "robert parish"
+  },
+  {
+   "n": "1",
+   "p": "Walter Brown",
+   "note": "En tant que fondateur de la franchise",
+   "c": "hommage",
+   "k": "walter brown"
+  },
+  {
+   "n": "2",
+   "p": "Arnold « Red » Auerbach",
+   "note": "En mémoire de son rôle de n°2 de la franchise derrière Walter Brown",
+   "c": "",
+   "k": "arnold « red » auerbach"
+  },
+  {
+   "n": "3",
+   "p": "Dennis Johnson",
+   "note": "",
+   "c": "",
+   "k": "dennis johnson"
+  },
+  {
+   "n": "5",
+   "p": "Kevin Garnett",
+   "note": "",
+   "c": "",
+   "k": "kevin garnett"
+  },
+  {
+   "n": "6",
+   "p": "Bill Russell",
+   "note": "",
+   "c": "",
+   "k": "bill russell"
+  },
+  {
+   "n": "10",
+   "p": "Jo Jo White",
+   "note": "",
+   "c": "",
+   "k": "jo jo white"
+  },
+  {
+   "n": "14",
+   "p": "Bob Cousy",
+   "note": "",
+   "c": "",
+   "k": "bob cousy"
+  },
+  {
+   "n": "15",
+   "p": "Tom Heinsohn",
+   "note": "",
+   "c": "",
+   "k": "tom heinsohn"
+  },
+  {
+   "n": "16",
+   "p": "Tom « Satch » Sanders",
+   "note": "",
+   "c": "",
+   "k": "tom « satch » sanders"
+  },
+  {
+   "n": "17",
+   "p": "John Havlicek",
+   "note": "",
+   "c": "",
+   "k": "john havlicek"
+  },
+  {
+   "n": "18",
+   "p": "Dave Cowens",
+   "note": "",
+   "c": "",
+   "k": "dave cowens"
+  },
+  {
+   "n": "19",
+   "p": "Don Nelson",
+   "note": "",
+   "c": "",
+   "k": "don nelson"
+  },
+  {
+   "n": "21",
+   "p": "Bill Sharman",
+   "note": "",
+   "c": "",
+   "k": "bill sharman"
+  },
+  {
+   "n": "22",
+   "p": "Ed Macauley",
+   "note": "",
+   "c": "",
+   "k": "ed macauley"
+  },
+  {
+   "n": "23",
+   "p": "Frank Ramsey",
+   "note": "",
+   "c": "",
+   "k": "frank ramsey"
+  },
+  {
+   "n": "24",
+   "p": "Sam Jones",
+   "note": "",
+   "c": "",
+   "k": "sam jones"
+  },
+  {
+   "n": "25",
+   "p": "K.C. Jones",
+   "note": "",
+   "c": "",
+   "k": "k.c. jones"
+  },
+  {
+   "n": "31",
+   "p": "Cedric Maxwell",
+   "note": "",
+   "c": "",
+   "k": "cedric maxwell"
+  },
+  {
+   "n": "32",
+   "p": "Kevin McHale",
+   "note": "",
+   "c": "",
+   "k": "kevin mchale"
+  },
+  {
+   "n": "33",
+   "p": "Larry Bird",
+   "note": "",
+   "c": "",
+   "k": "larry bird"
+  },
+  {
+   "n": "34",
+   "p": "Paul Pierce",
+   "note": "",
+   "c": "",
+   "k": "paul pierce"
+  },
+  {
+   "n": "35",
+   "p": "Reggie Lewis",
+   "note": "",
+   "c": "",
+   "k": "reggie lewis"
+  }
+ ],
+ "BKN": [
+  {
+   "n": "3",
+   "p": "Dražen Petrović",
+   "note": "",
+   "c": "",
+   "k": "drazen petrovic"
+  },
+  {
+   "n": "4",
+   "p": "Wendell Ladner",
+   "note": "",
+   "c": "",
+   "k": "wendell ladner"
+  },
+  {
+   "n": "5",
+   "p": "Jason Kidd",
+   "note": "",
+   "c": "",
+   "k": "jason kidd"
+  },
+  {
+   "n": "15",
+   "p": "Vince Carter",
+   "note": "",
+   "c": "",
+   "k": "vince carter"
+  },
+  {
+   "n": "23",
+   "p": "John Williamson",
+   "note": "",
+   "c": "",
+   "k": "john williamson"
+  },
+  {
+   "n": "25",
+   "p": "Bill Melchionni",
+   "note": "",
+   "c": "",
+   "k": "bill melchionni"
+  },
+  {
+   "n": "32",
+   "p": "Julius Erving",
+   "note": "",
+   "c": "",
+   "k": "julius erving"
+  },
+  {
+   "n": "52",
+   "p": "Buck Williams",
+   "note": "",
+   "c": "",
+   "k": "buck williams"
+  },
+  {
+   "n": "72",
+   "p": "The Notorious B.I.G.",
+   "note": "Rappeur de Brooklyn, en hommage à sa carrière",
+   "c": "hommage",
+   "k": "the notorious b.i.g."
+  }
+ ],
+ "CHA": [
+  {
+   "n": "13",
+   "p": "Bobby Phills",
+   "note": "",
+   "c": "",
+   "k": "bobby phills"
+  }
+ ],
+ "CHI": [
+  {
+   "n": "1",
+   "p": "Derrick Rose",
+   "note": "",
+   "c": "",
+   "k": "derrick rose"
+  },
+  {
+   "n": "4",
+   "p": "Jerry Sloan",
+   "note": "",
+   "c": "",
+   "k": "jerry sloan"
+  },
+  {
+   "n": "10",
+   "p": "Bob Love",
+   "note": "",
+   "c": "",
+   "k": "bob love"
+  },
+  {
+   "n": "23",
+   "p": "Michael Jordan",
+   "note": "",
+   "c": "",
+   "k": "michael jordan"
+  },
+  {
+   "n": "33",
+   "p": "Scottie Pippen",
+   "note": "",
+   "c": "",
+   "k": "scottie pippen"
+  }
+ ],
+ "CLE": [
+  {
+   "n": "7",
+   "p": "Bingo Smith",
+   "note": "",
+   "c": "",
+   "k": "bingo smith"
+  },
+  {
+   "n": "11",
+   "p": "Žydrūnas Ilgauskas",
+   "note": "",
+   "c": "",
+   "k": "zydrunas ilgauskas"
+  },
+  {
+   "n": "22",
+   "p": "Larry Nance",
+   "note": "Réattribué à son fils Larry Nance Jr. à son arrivée à Cleveland",
+   "c": "",
+   "k": "larry nance"
+  },
+  {
+   "n": "25",
+   "p": "Mark Price",
+   "note": "",
+   "c": "",
+   "k": "mark price"
+  },
+  {
+   "n": "34",
+   "p": "Austin Carr",
+   "note": "",
+   "c": "",
+   "k": "austin carr"
+  },
+  {
+   "n": "42",
+   "p": "Nate Thurmond",
+   "note": "",
+   "c": "",
+   "k": "nate thurmond"
+  },
+  {
+   "n": "43",
+   "p": "Brad Daugherty",
+   "note": "",
+   "c": "",
+   "k": "brad daugherty"
+  }
+ ],
+ "DAL": [
+  {
+   "n": "12",
+   "p": "Derek Harper",
+   "note": "",
+   "c": "",
+   "k": "derek harper"
+  },
+  {
+   "n": "15",
+   "p": "Brad Davis",
+   "note": "",
+   "c": "",
+   "k": "brad davis"
+  },
+  {
+   "n": "22",
+   "p": "Rolando Blackman",
+   "note": "",
+   "c": "",
+   "k": "rolando blackman"
+  },
+  {
+   "n": "24",
+   "p": "Kobe Bryant",
+   "note": "En hommage après son décès",
+   "c": "hommage",
+   "k": "kobe bryant"
+  },
+  {
+   "n": "24",
+   "p": "Mark Aguirre",
+   "note": "",
+   "c": "",
+   "k": "mark aguirre"
+  },
+  {
+   "n": "41",
+   "p": "Dirk Nowitzki",
+   "note": "",
+   "c": "",
+   "k": "dirk nowitzki"
+  }
+ ],
+ "DEN": [
+  {
+   "n": "2",
+   "p": "Alex English",
+   "note": "",
+   "c": "",
+   "k": "alex english"
+  },
+  {
+   "n": "12",
+   "p": "Fat Lever",
+   "note": "",
+   "c": "",
+   "k": "fat lever"
+  },
+  {
+   "n": "33",
+   "p": "David Thompson",
+   "note": "",
+   "c": "",
+   "k": "david thompson"
+  },
+  {
+   "n": "40",
+   "p": "Byron Beck",
+   "note": "",
+   "c": "",
+   "k": "byron beck"
+  },
+  {
+   "n": "44",
+   "p": "Dan Issel",
+   "note": "",
+   "c": "",
+   "k": "dan issel"
+  },
+  {
+   "n": "55",
+   "p": "Dikembe Mutombo",
+   "note": "",
+   "c": "",
+   "k": "dikembe mutombo"
+  },
+  {
+   "n": "432",
+   "p": "Doug Moe",
+   "note": "Nombre de victoires en saison régulière avec les Nuggets en tant qu'entraîneur",
+   "c": "coach",
+   "k": "doug moe"
+  }
+ ],
+ "DET": [
+  {
+   "n": "1",
+   "p": "Chauncey Billups",
+   "note": "",
+   "c": "",
+   "k": "chauncey billups"
+  },
+  {
+   "n": "2",
+   "p": "Chuck Daly",
+   "note": "Nombre de titres NBA remportés en tant qu'entraîneur",
+   "c": "coach",
+   "k": "chuck daly"
+  },
+  {
+   "n": "3",
+   "p": "Ben Wallace",
+   "note": "",
+   "c": "",
+   "k": "ben wallace"
+  },
+  {
+   "n": "4",
+   "p": "Joe Dumars",
+   "note": "",
+   "c": "",
+   "k": "joe dumars"
+  },
+  {
+   "n": "10",
+   "p": "Dennis Rodman",
+   "note": "",
+   "c": "",
+   "k": "dennis rodman"
+  },
+  {
+   "n": "11",
+   "p": "Isiah Thomas",
+   "note": "",
+   "c": "",
+   "k": "isiah thomas"
+  },
+  {
+   "n": "15",
+   "p": "Vinnie Johnson",
+   "note": "",
+   "c": "",
+   "k": "vinnie johnson"
+  },
+  {
+   "n": "16",
+   "p": "Bob Lanier",
+   "note": "",
+   "c": "",
+   "k": "bob lanier"
+  },
+  {
+   "n": "21",
+   "p": "Dave Bing",
+   "note": "",
+   "c": "",
+   "k": "dave bing"
+  },
+  {
+   "n": "32",
+   "p": "Richard Hamilton",
+   "note": "",
+   "c": "",
+   "k": "richard hamilton"
+  },
+  {
+   "n": "40",
+   "p": "Bill Laimbeer",
+   "note": "",
+   "c": "",
+   "k": "bill laimbeer"
+  }
+ ],
+ "GSW": [
+  {
+   "n": "9",
+   "p": "Andre Iguodala",
+   "note": "",
+   "c": "",
+   "k": "andre iguodala"
+  },
+  {
+   "n": "13",
+   "p": "Wilt Chamberlain",
+   "note": "",
+   "c": "",
+   "k": "wilt chamberlain"
+  },
+  {
+   "n": "14",
+   "p": "Tom Meschery",
+   "note": "",
+   "c": "",
+   "k": "tom meschery"
+  },
+  {
+   "n": "16",
+   "p": "Al Attles",
+   "note": "",
+   "c": "",
+   "k": "al attles"
+  },
+  {
+   "n": "17",
+   "p": "Chris Mullin",
+   "note": "",
+   "c": "",
+   "k": "chris mullin"
+  },
+  {
+   "n": "24",
+   "p": "Rick Barry",
+   "note": "",
+   "c": "",
+   "k": "rick barry"
+  },
+  {
+   "n": "42",
+   "p": "Nate Thurmond",
+   "note": "",
+   "c": "",
+   "k": "nate thurmond"
+  }
+ ],
+ "HOU": [
+  {
+   "n": "11",
+   "p": "Yao Ming",
+   "note": "",
+   "c": "",
+   "k": "yao ming"
+  },
+  {
+   "n": "22",
+   "p": "Clyde Drexler",
+   "note": "",
+   "c": "",
+   "k": "clyde drexler"
+  },
+  {
+   "n": "23",
+   "p": "Calvin Murphy",
+   "note": "",
+   "c": "",
+   "k": "calvin murphy"
+  },
+  {
+   "n": "24",
+   "p": "Moses Malone",
+   "note": "",
+   "c": "",
+   "k": "moses malone"
+  },
+  {
+   "n": "34",
+   "p": "Hakeem Olajuwon",
+   "note": "",
+   "c": "",
+   "k": "hakeem olajuwon"
+  },
+  {
+   "n": "44",
+   "p": "Elvin Hayes",
+   "note": "",
+   "c": "",
+   "k": "elvin hayes"
+  },
+  {
+   "n": "45",
+   "p": "Rudy Tomjanovich",
+   "note": "",
+   "c": "",
+   "k": "rudy tomjanovich"
+  }
+ ],
+ "IND": [
+  {
+   "n": "30",
+   "p": "George McGinnis",
+   "note": "",
+   "c": "",
+   "k": "george mcginnis"
+  },
+  {
+   "n": "31",
+   "p": "Reggie Miller",
+   "note": "",
+   "c": "",
+   "k": "reggie miller"
+  },
+  {
+   "n": "34",
+   "p": "Mel Daniels",
+   "note": "",
+   "c": "",
+   "k": "mel daniels"
+  },
+  {
+   "n": "35",
+   "p": "Roger Brown",
+   "note": "",
+   "c": "",
+   "k": "roger brown"
+  },
+  {
+   "n": "529",
+   "p": "Bob « Slick » Leonard",
+   "note": "Nombre de victoires en tant qu'entraîneur avec les Pacers",
+   "c": "coach",
+   "k": "bob « slick » leonard"
+  }
+ ],
+ "LAC": [],
+ "LAL": [
+  {
+   "n": "8",
+   "p": "Kobe Bryant",
+   "note": "",
+   "c": "",
+   "k": "kobe bryant"
+  },
+  {
+   "n": "13",
+   "p": "Wilt Chamberlain",
+   "note": "",
+   "c": "",
+   "k": "wilt chamberlain"
+  },
+  {
+   "n": "16",
+   "p": "Pau Gasol",
+   "note": "",
+   "c": "",
+   "k": "pau gasol"
+  },
+  {
+   "n": "17",
+   "p": "Jim Pollard",
+   "note": "Bannière d'honneur, ère Minneapolis",
+   "c": "hommage",
+   "k": "jim pollard"
+  },
+  {
+   "n": "19",
+   "p": "Vern Mikkelsen",
+   "note": "Bannière d'honneur, ère Minneapolis",
+   "c": "hommage",
+   "k": "vern mikkelsen"
+  },
+  {
+   "n": "21",
+   "p": "Michael Cooper",
+   "note": "",
+   "c": "",
+   "k": "michael cooper"
+  },
+  {
+   "n": "22",
+   "p": "Elgin Baylor",
+   "note": "",
+   "c": "",
+   "k": "elgin baylor"
+  },
+  {
+   "n": "22",
+   "p": "Slater Martin",
+   "note": "Bannière d'honneur, ère Minneapolis",
+   "c": "hommage",
+   "k": "slater martin"
+  },
+  {
+   "n": "24",
+   "p": "Kobe Bryant",
+   "note": "",
+   "c": "",
+   "k": "kobe bryant"
+  },
+  {
+   "n": "25",
+   "p": "Gail Goodrich",
+   "note": "",
+   "c": "",
+   "k": "gail goodrich"
+  },
+  {
+   "n": "32",
+   "p": "Earvin « Magic » Johnson",
+   "note": "",
+   "c": "",
+   "k": "earvin « magic » johnson"
+  },
+  {
+   "n": "33",
+   "p": "Kareem Abdul-Jabbar",
+   "note": "",
+   "c": "",
+   "k": "kareem abdul-jabbar"
+  },
+  {
+   "n": "34",
+   "p": "Clyde Lovellette",
+   "note": "Bannière d'honneur, ère Minneapolis",
+   "c": "hommage",
+   "k": "clyde lovellette"
+  },
+  {
+   "n": "34",
+   "p": "Shaquille O'Neal",
+   "note": "",
+   "c": "",
+   "k": "shaquille o'neal"
+  },
+  {
+   "n": "42",
+   "p": "James Worthy",
+   "note": "",
+   "c": "",
+   "k": "james worthy"
+  },
+  {
+   "n": "44",
+   "p": "Jerry West",
+   "note": "",
+   "c": "",
+   "k": "jerry west"
+  },
+  {
+   "n": "52",
+   "p": "Jamaal Wilkes",
+   "note": "",
+   "c": "",
+   "k": "jamaal wilkes"
+  },
+  {
+   "n": "99",
+   "p": "George Mikan",
+   "note": "",
+   "c": "",
+   "k": "george mikan"
+  }
+ ],
+ "MEM": [
+  {
+   "n": "9",
+   "p": "Tony Allen",
+   "note": "",
+   "c": "",
+   "k": "tony allen"
+  },
+  {
+   "n": "33",
+   "p": "Marc Gasol",
+   "note": "",
+   "c": "",
+   "k": "marc gasol"
+  },
+  {
+   "n": "50",
+   "p": "Zach Randolph",
+   "note": "",
+   "c": "",
+   "k": "zach randolph"
+  }
+ ],
+ "MIA": [
+  {
+   "n": "1",
+   "p": "Chris Bosh",
+   "note": "",
+   "c": "",
+   "k": "chris bosh"
+  },
+  {
+   "n": "3",
+   "p": "Dwyane Wade",
+   "note": "",
+   "c": "",
+   "k": "dwyane wade"
+  },
+  {
+   "n": "10",
+   "p": "Tim Hardaway",
+   "note": "",
+   "c": "",
+   "k": "tim hardaway"
+  },
+  {
+   "n": "13",
+   "p": "Dan Marino",
+   "note": "En l'honneur du joueur de football américain des Dolphins de Miami",
+   "c": "",
+   "k": "dan marino"
+  },
+  {
+   "n": "23",
+   "p": "Michael Jordan",
+   "note": "En hommage à sa carrière",
+   "c": "hommage",
+   "k": "michael jordan"
+  },
+  {
+   "n": "32",
+   "p": "Shaquille O'Neal",
+   "note": "",
+   "c": "",
+   "k": "shaquille o'neal"
+  },
+  {
+   "n": "33",
+   "p": "Alonzo Mourning",
+   "note": "",
+   "c": "",
+   "k": "alonzo mourning"
+  },
+  {
+   "n": "40",
+   "p": "Udonis Haslem",
+   "note": "",
+   "c": "",
+   "k": "udonis haslem"
+  }
+ ],
+ "MIL": [
+  {
+   "n": "1",
+   "p": "Oscar Robertson",
+   "note": "",
+   "c": "",
+   "k": "oscar robertson"
+  },
+  {
+   "n": "2",
+   "p": "Junior Bridgeman",
+   "note": "",
+   "c": "",
+   "k": "junior bridgeman"
+  },
+  {
+   "n": "4",
+   "p": "Sidney Moncrief",
+   "note": "",
+   "c": "",
+   "k": "sidney moncrief"
+  },
+  {
+   "n": "8",
+   "p": "Marques Johnson",
+   "note": "",
+   "c": "",
+   "k": "marques johnson"
+  },
+  {
+   "n": "10",
+   "p": "Bob Dandridge",
+   "note": "",
+   "c": "",
+   "k": "bob dandridge"
+  },
+  {
+   "n": "14",
+   "p": "Jon McGlocklin",
+   "note": "",
+   "c": "",
+   "k": "jon mcglocklin"
+  },
+  {
+   "n": "16",
+   "p": "Bob Lanier",
+   "note": "",
+   "c": "",
+   "k": "bob lanier"
+  },
+  {
+   "n": "32",
+   "p": "Brian Winters",
+   "note": "",
+   "c": "",
+   "k": "brian winters"
+  },
+  {
+   "n": "33",
+   "p": "Kareem Abdul-Jabbar",
+   "note": "",
+   "c": "",
+   "k": "kareem abdul-jabbar"
+  }
+ ],
+ "MIN": [
+  {
+   "n": "2",
+   "p": "Malik Sealy",
+   "note": "",
+   "c": "",
+   "k": "malik sealy"
+  }
+ ],
+ "NOP": [
+  {
+   "n": "6",
+   "p": "Les fans",
+   "note": "Le sixième homme",
+   "c": "fans",
+   "k": "les fans"
+  },
+  {
+   "n": "7",
+   "p": "Pete Maravich",
+   "note": "Star des Jazz de La Nouvelle-Orléans et de LSU, honoré au premier match des Hornets en Louisiane",
+   "c": "",
+   "k": "pete maravich"
+  }
+ ],
+ "NYK": [
+  {
+   "n": "10",
+   "p": "Walt Frazier",
+   "note": "",
+   "c": "",
+   "k": "walt frazier"
+  },
+  {
+   "n": "12",
+   "p": "Dick Barnett",
+   "note": "",
+   "c": "",
+   "k": "dick barnett"
+  },
+  {
+   "n": "15",
+   "p": "Dick McGuire",
+   "note": "",
+   "c": "",
+   "k": "dick mcguire"
+  },
+  {
+   "n": "15",
+   "p": "Earl Monroe",
+   "note": "",
+   "c": "",
+   "k": "earl monroe"
+  },
+  {
+   "n": "19",
+   "p": "Willis Reed",
+   "note": "",
+   "c": "",
+   "k": "willis reed"
+  },
+  {
+   "n": "22",
+   "p": "Dave DeBusschere",
+   "note": "",
+   "c": "",
+   "k": "dave debusschere"
+  },
+  {
+   "n": "24",
+   "p": "Bill Bradley",
+   "note": "",
+   "c": "",
+   "k": "bill bradley"
+  },
+  {
+   "n": "33",
+   "p": "Patrick Ewing",
+   "note": "",
+   "c": "",
+   "k": "patrick ewing"
+  },
+  {
+   "n": "613",
+   "p": "Red Holzman",
+   "note": "Nombre de victoires en tant qu'entraîneur avec les Knicks",
+   "c": "coach",
+   "k": "red holzman"
+  }
+ ],
+ "OKC": [
+  {
+   "n": "1",
+   "p": "Gus Williams",
+   "note": "",
+   "c": "",
+   "k": "gus williams"
+  },
+  {
+   "n": "4",
+   "p": "Nick Collison",
+   "note": "",
+   "c": "",
+   "k": "nick collison"
+  },
+  {
+   "n": "10",
+   "p": "Nate McMillan",
+   "note": "",
+   "c": "",
+   "k": "nate mcmillan"
+  },
+  {
+   "n": "19",
+   "p": "Lenny Wilkens",
+   "note": "",
+   "c": "",
+   "k": "lenny wilkens"
+  },
+  {
+   "n": "24",
+   "p": "Spencer Haywood",
+   "note": "",
+   "c": "",
+   "k": "spencer haywood"
+  },
+  {
+   "n": "32",
+   "p": "Fred Brown",
+   "note": "",
+   "c": "",
+   "k": "fred brown"
+  },
+  {
+   "n": "40",
+   "p": "Shawn Kemp",
+   "note": "",
+   "c": "",
+   "k": "shawn kemp"
+  },
+  {
+   "n": "43",
+   "p": "Jack Sikma",
+   "note": "",
+   "c": "",
+   "k": "jack sikma"
+  }
+ ],
+ "ORL": [
+  {
+   "n": "6",
+   "p": "Les fans",
+   "note": "Le sixième homme",
+   "c": "fans",
+   "k": "les fans"
+  },
+  {
+   "n": "32",
+   "p": "Shaquille O'Neal",
+   "note": "",
+   "c": "",
+   "k": "shaquille o'neal"
+  }
+ ],
+ "PHI": [
+  {
+   "n": "2",
+   "p": "Moses Malone",
+   "note": "",
+   "c": "",
+   "k": "moses malone"
+  },
+  {
+   "n": "3",
+   "p": "Allen Iverson",
+   "note": "",
+   "c": "",
+   "k": "allen iverson"
+  },
+  {
+   "n": "6",
+   "p": "Julius Erving",
+   "note": "",
+   "c": "",
+   "k": "julius erving"
+  },
+  {
+   "n": "10",
+   "p": "Maurice Cheeks",
+   "note": "",
+   "c": "",
+   "k": "maurice cheeks"
+  },
+  {
+   "n": "13",
+   "p": "Wilt Chamberlain",
+   "note": "",
+   "c": "",
+   "k": "wilt chamberlain"
+  },
+  {
+   "n": "15",
+   "p": "Hal Greer",
+   "note": "",
+   "c": "",
+   "k": "hal greer"
+  },
+  {
+   "n": "24",
+   "p": "Bobby Jones",
+   "note": "",
+   "c": "",
+   "k": "bobby jones"
+  },
+  {
+   "n": "32",
+   "p": "Billy Cunningham",
+   "note": "",
+   "c": "",
+   "k": "billy cunningham"
+  },
+  {
+   "n": "34",
+   "p": "Charles Barkley",
+   "note": "",
+   "c": "",
+   "k": "charles barkley"
+  }
+ ],
+ "PHX": [
+  {
+   "n": "5",
+   "p": "Dick Van Arsdale",
+   "note": "",
+   "c": "",
+   "k": "dick van arsdale"
+  },
+  {
+   "n": "6",
+   "p": "Walter Davis",
+   "note": "",
+   "c": "",
+   "k": "walter davis"
+  },
+  {
+   "n": "7",
+   "p": "Kevin Johnson",
+   "note": "",
+   "c": "",
+   "k": "kevin johnson"
+  },
+  {
+   "n": "9",
+   "p": "Dan Majerle",
+   "note": "",
+   "c": "",
+   "k": "dan majerle"
+  },
+  {
+   "n": "13",
+   "p": "Steve Nash",
+   "note": "",
+   "c": "",
+   "k": "steve nash"
+  },
+  {
+   "n": "24",
+   "p": "Tom Chambers",
+   "note": "",
+   "c": "",
+   "k": "tom chambers"
+  },
+  {
+   "n": "31",
+   "p": "Shawn Marion",
+   "note": "",
+   "c": "",
+   "k": "shawn marion"
+  },
+  {
+   "n": "32",
+   "p": "Amar'e Stoudemire",
+   "note": "",
+   "c": "",
+   "k": "amar'e stoudemire"
+  },
+  {
+   "n": "33",
+   "p": "Alvan Adams",
+   "note": "",
+   "c": "",
+   "k": "alvan adams"
+  },
+  {
+   "n": "34",
+   "p": "Charles Barkley",
+   "note": "",
+   "c": "",
+   "k": "charles barkley"
+  },
+  {
+   "n": "42",
+   "p": "Connie Hawkins",
+   "note": "",
+   "c": "",
+   "k": "connie hawkins"
+  },
+  {
+   "n": "44",
+   "p": "Paul Westphal",
+   "note": "",
+   "c": "",
+   "k": "paul westphal"
+  },
+  {
+   "n": "832",
+   "p": "Cotton Fitzsimmons",
+   "note": "Pour son nombre de victoires en tant qu'entraîneur",
+   "c": "coach",
+   "k": "cotton fitzsimmons"
+  }
+ ],
+ "POR": [
+  {
+   "n": "1",
+   "p": "Larry Weinberg",
+   "note": "Propriétaire",
+   "c": "hommage",
+   "k": "larry weinberg"
+  },
+  {
+   "n": "13",
+   "p": "David Twardzik",
+   "note": "",
+   "c": "",
+   "k": "david twardzik"
+  },
+  {
+   "n": "14",
+   "p": "Lionel Hollins",
+   "note": "",
+   "c": "",
+   "k": "lionel hollins"
+  },
+  {
+   "n": "15",
+   "p": "Larry Steele",
+   "note": "",
+   "c": "",
+   "k": "larry steele"
+  },
+  {
+   "n": "20",
+   "p": "Maurice Lucas",
+   "note": "",
+   "c": "",
+   "k": "maurice lucas"
+  },
+  {
+   "n": "22",
+   "p": "Clyde Drexler",
+   "note": "",
+   "c": "",
+   "k": "clyde drexler"
+  },
+  {
+   "n": "30",
+   "p": "Bob Gross",
+   "note": "",
+   "c": "",
+   "k": "bob gross"
+  },
+  {
+   "n": "30",
+   "p": "Terry Porter",
+   "note": "",
+   "c": "",
+   "k": "terry porter"
+  },
+  {
+   "n": "32",
+   "p": "Bill Walton",
+   "note": "",
+   "c": "",
+   "k": "bill walton"
+  },
+  {
+   "n": "36",
+   "p": "Lloyd Neal",
+   "note": "",
+   "c": "",
+   "k": "lloyd neal"
+  },
+  {
+   "n": "45",
+   "p": "Geoff Petrie",
+   "note": "",
+   "c": "",
+   "k": "geoff petrie"
+  },
+  {
+   "n": "77",
+   "p": "Jack Ramsay",
+   "note": "Entraîneur des Blazers lors de l'année du titre en 1977",
+   "c": "coach",
+   "k": "jack ramsay"
+  }
+ ],
+ "SAC": [
+  {
+   "n": "1",
+   "p": "Nate « Tiny » Archibald",
+   "note": "",
+   "c": "",
+   "k": "nate « tiny » archibald"
+  },
+  {
+   "n": "2",
+   "p": "Mitch Richmond",
+   "note": "",
+   "c": "",
+   "k": "mitch richmond"
+  },
+  {
+   "n": "4",
+   "p": "Chris Webber",
+   "note": "",
+   "c": "",
+   "k": "chris webber"
+  },
+  {
+   "n": "6",
+   "p": "Les fans",
+   "note": "Le sixième homme",
+   "c": "fans",
+   "k": "les fans"
+  },
+  {
+   "n": "11",
+   "p": "Bob Davies",
+   "note": "",
+   "c": "",
+   "k": "bob davies"
+  },
+  {
+   "n": "12",
+   "p": "Maurice Stokes",
+   "note": "",
+   "c": "",
+   "k": "maurice stokes"
+  },
+  {
+   "n": "14",
+   "p": "Oscar Robertson",
+   "note": "",
+   "c": "",
+   "k": "oscar robertson"
+  },
+  {
+   "n": "16",
+   "p": "Peja Stojaković",
+   "note": "",
+   "c": "",
+   "k": "peja stojakovic"
+  },
+  {
+   "n": "21",
+   "p": "Vlade Divac",
+   "note": "",
+   "c": "",
+   "k": "vlade divac"
+  },
+  {
+   "n": "27",
+   "p": "Jack Twyman",
+   "note": "",
+   "c": "",
+   "k": "jack twyman"
+  },
+  {
+   "n": "44",
+   "p": "Sam Lacey",
+   "note": "",
+   "c": "",
+   "k": "sam lacey"
+  }
+ ],
+ "SAS": [
+  {
+   "n": "00",
+   "p": "Johnny Moore",
+   "note": "",
+   "c": "",
+   "k": "johnny moore"
+  },
+  {
+   "n": "6",
+   "p": "Avery Johnson",
+   "note": "",
+   "c": "",
+   "k": "avery johnson"
+  },
+  {
+   "n": "9",
+   "p": "Tony Parker",
+   "note": "",
+   "c": "",
+   "k": "tony parker"
+  },
+  {
+   "n": "12",
+   "p": "Bruce Bowen",
+   "note": "",
+   "c": "",
+   "k": "bruce bowen"
+  },
+  {
+   "n": "13",
+   "p": "James Silas",
+   "note": "",
+   "c": "",
+   "k": "james silas"
+  },
+  {
+   "n": "20",
+   "p": "Manu Ginóbili",
+   "note": "",
+   "c": "",
+   "k": "manu ginobili"
+  },
+  {
+   "n": "21",
+   "p": "Tim Duncan",
+   "note": "",
+   "c": "",
+   "k": "tim duncan"
+  },
+  {
+   "n": "32",
+   "p": "Sean Elliott",
+   "note": "",
+   "c": "",
+   "k": "sean elliott"
+  },
+  {
+   "n": "44",
+   "p": "George Gervin",
+   "note": "",
+   "c": "",
+   "k": "george gervin"
+  },
+  {
+   "n": "50",
+   "p": "David Robinson",
+   "note": "",
+   "c": "",
+   "k": "david robinson"
+  }
+ ],
+ "TOR": [
+  {
+   "n": "15",
+   "p": "Vince Carter",
+   "note": "",
+   "c": "",
+   "k": "vince carter"
+  }
+ ],
+ "UTA": [
+  {
+   "n": "1",
+   "p": "Frank Layden",
+   "note": "",
+   "c": "",
+   "k": "frank layden"
+  },
+  {
+   "n": "4",
+   "p": "Adrian Dantley",
+   "note": "",
+   "c": "",
+   "k": "adrian dantley"
+  },
+  {
+   "n": "7",
+   "p": "Pete Maravich",
+   "note": "",
+   "c": "",
+   "k": "pete maravich"
+  },
+  {
+   "n": "12",
+   "p": "John Stockton",
+   "note": "",
+   "c": "",
+   "k": "john stockton"
+  },
+  {
+   "n": "14",
+   "p": "Jeff Hornacek",
+   "note": "",
+   "c": "",
+   "k": "jeff hornacek"
+  },
+  {
+   "n": "32",
+   "p": "Karl Malone",
+   "note": "",
+   "c": "",
+   "k": "karl malone"
+  },
+  {
+   "n": "35",
+   "p": "Darrell Griffith",
+   "note": "",
+   "c": "",
+   "k": "darrell griffith"
+  },
+  {
+   "n": "53",
+   "p": "Mark Eaton",
+   "note": "",
+   "c": "",
+   "k": "mark eaton"
+  },
+  {
+   "n": "1221",
+   "p": "Jerry Sloan",
+   "note": "Nombre de victoires en tant qu'entraîneur",
+   "c": "coach",
+   "k": "jerry sloan"
+  }
+ ],
+ "WAS": [
+  {
+   "n": "10",
+   "p": "Earl Monroe",
+   "note": "",
+   "c": "",
+   "k": "earl monroe"
+  },
+  {
+   "n": "11",
+   "p": "Elvin Hayes",
+   "note": "",
+   "c": "",
+   "k": "elvin hayes"
+  },
+  {
+   "n": "25",
+   "p": "Gus Johnson",
+   "note": "",
+   "c": "",
+   "k": "gus johnson"
+  },
+  {
+   "n": "41",
+   "p": "Wes Unseld",
+   "note": "",
+   "c": "",
+   "k": "wes unseld"
+  },
+  {
+   "n": "45",
+   "p": "Phil Chenier",
+   "note": "",
+   "c": "",
+   "k": "phil chenier"
+  }
+ ]
+}
