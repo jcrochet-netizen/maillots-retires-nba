@@ -24,7 +24,7 @@ Usage :
 import json
 from pathlib import Path
 
-from build_widget import CSS, hex_to_rgb, logo_pastille_foncee, logo_src
+from build_widget import CSS, hex_to_rgb, logo_src
 from teams import TEAMS
 
 RACINE = Path(__file__).parent
@@ -55,6 +55,17 @@ def couleurs(tri):
 
 def compte(n):
     return "%d num&eacute;ro%s" % (n, "s" if n > 1 else "")
+
+
+def a_un_logo(tri):
+    return bool(logo_src(tri, False))
+
+
+def marque(tri):
+    """Le fond du logo, ou le tricode si la franchise n'a pas de logo utilisable."""
+    if a_un_logo(tri):
+        return '<span class="mr-logo lg-%s"></span>' % tri
+    return '<span class="mr-mono">%s</span>' % tri
 
 
 # --------------------------------------------------------------------------
@@ -97,12 +108,12 @@ CSS_BASE = """
 /* --- grille des 30 franchises --- */
 .busa-mr .mr-grid label{
   display:grid; place-items:center; height:2.55rem; padding:.28rem; min-width:0;
+  font-size:.56rem; color:var(--mr-ink2);
   border:1px solid transparent; border-radius:9px; cursor:pointer;
   transition:background .15s,border-color .15s,opacity .15s;
 }
 .busa-mr .mr-grid label:hover{background:var(--mr-surface); opacity:1;}
 .busa-mr .mr-grid label.chip{background:var(--mr-crest-bg,none); padding:.36rem;}
-.busa-mr .mr-grid label.chip-dark{background:#15181d; padding:.36rem;}
 
 /* --- couleur d'accent portee par le bloc, heritee par ses lignes --- */
 .busa-mr .mr-tc{--mr-team:var(--c-l); --mr-team-rgb:var(--c-lr);}
@@ -170,9 +181,8 @@ def en_tete(tri, nombre):
         crest = '<span class="mr-crest" aria-hidden="true">NBA</span>'
         titre, classe, style = "Les 30 franchises", "h-ALL", ""
     else:
-        pastille = " chip-dark" if logo_pastille_foncee(tri) else ""
-        crest = ('<span class="mr-crest has-logo%s" aria-hidden="true">'
-                 '<span class="mr-logo lg-%s"></span></span>' % (pastille, tri))
+        crest = ('<span class="mr-crest%s" aria-hidden="true">%s</span>'
+                 % (" has-logo" if a_un_logo(tri) else "", marque(tri)))
         titre = TEAMS[tri][0]
         classe, style = "h-%s mr-tc" % tri, ' style="%s"' % couleurs(tri)
 
@@ -209,11 +219,11 @@ def ligne(maillot):
 
 def bloc(tri, maillots):
     """Le bloc d'une franchise : son en-tete de groupe puis ses lignes."""
-    pastille = " chip-dark" if logo_pastille_foncee(tri) else " chip"
     out = ['  <div class="mr-blk t-%s mr-tc" style="%s">\n' % (tri, couleurs(tri))]
-    out.append('    <div class="mr-grp"><span class="%s"><span class="mr-logo lg-%s">'
-               '</span></span><h3>%s</h3><em>%s</em></div>\n'
-               % (pastille.strip(), tri, esc(TEAMS[tri][0]), compte(len(maillots))))
+    ecusson = ('<span class="chip"><span class="mr-logo lg-%s"></span></span>' % tri
+               if a_un_logo(tri) else "")
+    out.append('    <div class="mr-grp">%s<h3>%s</h3><em>%s</em></div>\n'
+               % (ecusson, esc(TEAMS[tri][0]), compte(len(maillots))))
 
     if maillots:
         out += [ligne(m) for m in maillots]
@@ -267,12 +277,11 @@ def html(maj):
 
     out.append('  <div class="mr-grid">\n')
     for tri in tris:
-        pastille = "chip-dark" if logo_pastille_foncee(tri) else "chip"
         out.append('    <label for="%s%s" class="%s mr-tc" style="%s" title="%s">'
-                   '<span class="mr-logo lg-%s"></span>'
-                   '<span class="mr-sr">%s</span></label>\n'
-                   % (ID, tri, pastille, couleurs(tri), esc(TEAMS[tri][0]),
-                      tri, esc(TEAMS[tri][0])))
+                   '%s<span class="mr-sr">%s</span></label>\n'
+                   % (ID, tri, "chip" if a_un_logo(tri) else "",
+                      couleurs(tri), esc(TEAMS[tri][0]),
+                      marque(tri), esc(TEAMS[tri][0])))
     out.append('  </div>\n\n')
 
     out.append('  <div class="mr-list">\n')

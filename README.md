@@ -274,24 +274,36 @@ Les 30 logos officiels viennent du CDN de la NBA (dossier repris du projet
 `Schedule`, 244 Ko au total). Usage éditorial ; ils restent la propriété de la NBA
 et de ses franchises.
 
-Deux traitements automatiques, déduits de l'analyse des couleurs de chaque SVG :
+Les logos NBA sont dessinés pour un fond clair : en mode sombre, ils sont posés sur
+une **pastille claire**, sans quoi les marques monochromes comme celle d'Utah
+disparaîtraient.
 
-- **fond sombre** — les logos NBA sont dessinés pour un fond clair, ils sont donc posés
-  sur une pastille claire en mode sombre (sans quoi les marques monochromes, comme
-  celle d'Utah, disparaîtraient)
-- **logos entièrement blancs** — la NBA ne sert le logo de Brooklyn qu'en blanc, prévu
-  pour un fond noir. Il est détecté à la couleur et posé sur une pastille foncée dans
-  les deux thèmes. La règle est générale, pas un cas particulier codé en dur.
+### Le cas Brooklyn
 
-Si un logo manque ou si son URL renvoie une erreur, la version JS retombe
-automatiquement sur un **monogramme** (tricode aux couleurs du club).
+La NBA ne sert le logo des Nets **qu'en blanc** — les quatre variantes du CDN
+(`primary` et `global`, `L` et `D`) sont identiques sur ce point, vérifié. Il était
+donc posé sur une pastille noire pour rester lisible, mais dans une grille de trente
+cases cette pastille donnait l'impression que Brooklyn était sélectionné en
+permanence.
 
-La version sans JS n'a pas ce filet : elle pose les logos en `background-image`,
-déclarés **une seule fois par franchise** dans le CSS. C'est ce qui la sauve du
-surpoids — chaque logo est affiché à trois endroits (grille, écusson, en-tête de
-groupe), et trois balises `<img>` répéteraient trois fois la même data-URI, soit
-plus de 700 Ko. En contrepartie, un fond CSS ne peut pas déclencher de repli.
-Sans conséquence pour la version à logos embarqués : une data-URI ne peut pas
+Le recolorer en noir ne marche pas non plus : le SVG est une **silhouette pleine**,
+la lettre n'est pas une réserve, et le résultat est un disque noir sans détail.
+
+Brooklyn est donc dans `LOGOS_MANQUANTS` (`teams.py`) et s'affiche en **monogramme**
+aux couleurs du club, comme n'importe quelle franchise dont le logo serait absent.
+Si la NBA publie un jour une variante sombre, retirer `"BKN"` de l'ensemble suffit.
+
+Toute franchise listée dans `LOGOS_MANQUANTS` s'affiche en **monogramme** (tricode
+aux couleurs du club), dans les deux versions. La version JS ajoute un filet
+supplémentaire : si l'URL d'un logo renvoie une erreur à l'exécution, elle bascule
+seule sur le monogramme.
+
+La version sans JS ne peut pas faire ça, parce qu'elle pose les logos en
+`background-image` déclarés **une seule fois par franchise** dans le CSS — et un
+fond CSS ne déclenche pas d'événement d'erreur. C'est ce qui la sauve du surpoids :
+chaque logo est affiché à trois endroits (grille, écusson, en-tête de groupe), et
+trois balises `<img>` répéteraient trois fois la même data-URI, soit plus de 700 Ko.
+Sans conséquence pour la version à logos embarqués, une data-URI ne pouvant pas
 échouer. Pour la version liée, vérifier que `LOGO_BASE` répond bien.
 
 ⚠️ La hauteur des logos est fixée en `rem`, jamais en `%` : sur un élément de grille,

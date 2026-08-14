@@ -83,5 +83,12 @@ WIKI_SECTION_TO_TRI = {
 # Le widget construit l'URL finale ainsi : LOGO_BASE + tricode + ".svg"
 LOGO_BASE = "logos/"
 
-# Equipes sans logo (le widget retombe alors sur le monogramme couleur).
-LOGOS_MANQUANTS = set()
+# Equipes affichees en monogramme plutot qu'en logo.
+#
+# Brooklyn : la NBA ne sert son logo qu'en blanc, et c'est une silhouette pleine
+# (la lettre n'est pas une reserve). Le poser sur une pastille noire reglait la
+# lisibilite mais donnait l'impression d'un logo selectionne en permanence ; le
+# recolorer en noir ne produit qu'un disque plein. Le monogramme aux couleurs du
+# club est la seule sortie propre. Les quatre variantes du CDN NBA
+# (primary/global x L/D) sont toutes blanches, verifie.
+LOGOS_MANQUANTS = {"BKN"}

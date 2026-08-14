@@ -37,20 +37,6 @@ def _lum(h):
     return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
 
 
-def logo_pastille_foncee(tri):
-    """Certains logos ne sont servis qu'en blanc (Brooklyn) : ils sont prevus
-    pour un fond noir et seraient invisibles sur fond clair. On les detecte a
-    la couleur plutot que de les traiter en cas particulier."""
-    chemin = RACINE / "logos" / (tri + ".svg")
-    if not chemin.exists():
-        return 0
-    couleurs = set(re.findall(r"#[0-9A-Fa-f]{6}|#[0-9A-Fa-f]{3}\b",
-                              chemin.read_text(encoding="utf-8")))
-    if not couleurs:
-        return 0
-    return 1 if min(_lum(c) for c in couleurs) > 0.6 else 0
-
-
 def logo_src(tri, inline):
     """URL du logo : soit un lien vers le fichier, soit une data-URI embarquee."""
     chemin = RACINE / "logos" / (tri + ".svg")
@@ -70,11 +56,11 @@ def js_donnees(inline):
     tris = sorted(TEAMS, key=lambda t: TEAMS[t][0])
 
     # 0 tricode, 1 nom, 2 surnom, 3 conference, 4 couleur claire, 5 rgb clair,
-    # 6 couleur sombre, 7 rgb sombre, 8 logo, 9 logo a poser sur pastille foncee
+    # 6 couleur sombre, 7 rgb sombre, 8 logo
     equipes = [[t, TEAMS[t][0], TEAMS[t][1], TEAMS[t][2],
                 TEAMS[t][3], hex_to_rgb(TEAMS[t][3]),
                 TEAMS[t][4], hex_to_rgb(TEAMS[t][4]),
-                logo_src(t, inline), logo_pastille_foncee(t)]
+                logo_src(t, inline)]
                for t in tris]
 
     # 0 numero, 1 joueur, 2 commentaire, 3 categorie, 4 cle de recherche
@@ -172,8 +158,6 @@ CSS = """<style>
 .busa-mr .mr-crest.has-logo{
   background:var(--mr-crest-bg,none); box-shadow:none; padding:var(--mr-crest-pad,0);
 }
-/* logos servis uniquement en blanc : pastille foncee dans les deux themes */
-.busa-mr .mr-crest.has-logo.chip-dark{background:#15181d; padding:.26rem;}
 
 /* --- barre de filtres --- */
 .busa-mr .mr-bar{
@@ -238,8 +222,6 @@ CSS = """<style>
 }
 /* pastille claire sous les logos en mode sombre, comme pour l'ecusson */
 .busa-mr .mr-grid button.chip{background:var(--mr-crest-bg,none); padding:.36rem;}
-.busa-mr .mr-grid button.chip-dark{background:#15181d; padding:.36rem;}
-.busa-mr .mr-grid button.chip-dark[aria-pressed="true"]{border-color:rgba(var(--mr-team-rgb),.55);}
 
 /* --- liste --- */
 .busa-mr .mr-list{
@@ -260,7 +242,6 @@ CSS = """<style>
 }
 .busa-mr .mr-grp img{width:100%; height:1rem; object-fit:contain; display:block;}
 .busa-mr .mr-grp span.chip{background:var(--mr-crest-bg,none);}
-.busa-mr .mr-grp span.chip-dark{background:#15181d; padding:1px;}
 .busa-mr .mr-grp h3{
   font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
   color:var(--mr-team);
@@ -435,7 +416,7 @@ JS = """<script>
     b.setAttribute('aria-label',t[1]); b.title=t[1];
     var img=logo(t);
     if(img){
-      b.className=t[9]?'chip-dark':'chip';
+      b.className='chip';
       img.onerror=function(){b.className=''; b.textContent=''; b.appendChild(monogramme(t));};
       b.appendChild(img);
     } else {
@@ -495,7 +476,7 @@ JS = """<script>
     accent(h,t);
     var s=document.createElement('span');
     var img=logo(t);
-    if(img){s.className=t[9]?'chip-dark':'chip'; s.appendChild(img);}
+    if(img){s.className='chip'; s.appendChild(img);}
     h.appendChild(s);
     var titre=document.createElement('h3'); titre.textContent=t[1]; h.appendChild(titre);
     var cpt=document.createElement('em');
@@ -531,7 +512,7 @@ JS = """<script>
     if(t&&t[8]){
       var img=logo(t);
       img.onerror=function(){repli(t[0]);};
-      crest.className='mr-crest has-logo'+(t[9]?' chip-dark':'');
+      crest.className='mr-crest has-logo';
       crest.appendChild(img);
     } else {
       repli(t?t[0]:'NBA');

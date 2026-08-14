@@ -76,8 +76,6 @@
 .busa-mr .mr-crest.has-logo{
   background:var(--mr-crest-bg,none); box-shadow:none; padding:var(--mr-crest-pad,0);
 }
-/* logos servis uniquement en blanc : pastille foncee dans les deux themes */
-.busa-mr .mr-crest.has-logo.chip-dark{background:#15181d; padding:.26rem;}
 
 /* --- barre de filtres --- */
 .busa-mr .mr-bar{
@@ -142,8 +140,6 @@
 }
 /* pastille claire sous les logos en mode sombre, comme pour l'ecusson */
 .busa-mr .mr-grid button.chip{background:var(--mr-crest-bg,none); padding:.36rem;}
-.busa-mr .mr-grid button.chip-dark{background:#15181d; padding:.36rem;}
-.busa-mr .mr-grid button.chip-dark[aria-pressed="true"]{border-color:rgba(var(--mr-team-rgb),.55);}
 
 /* --- liste --- */
 .busa-mr .mr-list{
@@ -164,7 +160,6 @@
 }
 .busa-mr .mr-grp img{width:100%; height:1rem; object-fit:contain; display:block;}
 .busa-mr .mr-grp span.chip{background:var(--mr-crest-bg,none);}
-.busa-mr .mr-grp span.chip-dark{background:#15181d; padding:1px;}
 .busa-mr .mr-grp h3{
   font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
   color:var(--mr-team);
@@ -276,12 +271,12 @@
 /* --- grille des 30 franchises --- */
 .busa-mr .mr-grid label{
   display:grid; place-items:center; height:2.55rem; padding:.28rem; min-width:0;
+  font-size:.56rem; color:var(--mr-ink2);
   border:1px solid transparent; border-radius:9px; cursor:pointer;
   transition:background .15s,border-color .15s,opacity .15s;
 }
 .busa-mr .mr-grid label:hover{background:var(--mr-surface); opacity:1;}
 .busa-mr .mr-grid label.chip{background:var(--mr-crest-bg,none); padding:.36rem;}
-.busa-mr .mr-grid label.chip-dark{background:#15181d; padding:.36rem;}
 
 /* --- couleur d'accent portee par le bloc, heritee par ses lignes --- */
 .busa-mr .mr-tc{--mr-team:var(--c-l); --mr-team-rgb:var(--c-lr);}
@@ -611,7 +606,6 @@
 
 /* fonds des logos : une seule declaration par franchise */
 .busa-mr .lg-ATL{background-image:url("logos/ATL.svg");}
-.busa-mr .lg-BKN{background-image:url("logos/BKN.svg");}
 .busa-mr .lg-BOS{background-image:url("logos/BOS.svg");}
 .busa-mr .lg-CHA{background-image:url("logos/CHA.svg");}
 .busa-mr .lg-CHI{background-image:url("logos/CHI.svg");}
@@ -704,7 +698,7 @@
     <p class="mr-count"><b>23</b>num&eacute;ros</p>
   </div>
   <div class="mr-head h-BKN mr-tc" style="--c-l:#1A1A1A;--c-lr:26,26,26;--c-d:#E8EAED;--c-dr:232,234,237">
-    <div class="mr-id"><span class="mr-crest has-logo chip-dark" aria-hidden="true"><span class="mr-logo lg-BKN"></span></span>
+    <div class="mr-id"><span class="mr-crest" aria-hidden="true"><span class="mr-mono">BKN</span></span>
       <div class="mr-idtxt">
         <p class="mr-eyebrow">Maillots retir&eacute;s en NBA</p>
         <h2 class="mr-title">Brooklyn Nets</h2>
@@ -964,7 +958,7 @@
   <div class="mr-grid">
     <label for="busamr-ATL" class="chip mr-tc" style="--c-l:#C8102E;--c-lr:200,16,46;--c-d:#FF6B6E;--c-dr:255,107,110" title="Atlanta Hawks"><span class="mr-logo lg-ATL"></span><span class="mr-sr">Atlanta Hawks</span></label>
     <label for="busamr-BOS" class="chip mr-tc" style="--c-l:#007A33;--c-lr:0,122,51;--c-d:#3FCB78;--c-dr:63,203,120" title="Boston Celtics"><span class="mr-logo lg-BOS"></span><span class="mr-sr">Boston Celtics</span></label>
-    <label for="busamr-BKN" class="chip-dark mr-tc" style="--c-l:#1A1A1A;--c-lr:26,26,26;--c-d:#E8EAED;--c-dr:232,234,237" title="Brooklyn Nets"><span class="mr-logo lg-BKN"></span><span class="mr-sr">Brooklyn Nets</span></label>
+    <label for="busamr-BKN" class=" mr-tc" style="--c-l:#1A1A1A;--c-lr:26,26,26;--c-d:#E8EAED;--c-dr:232,234,237" title="Brooklyn Nets"><span class="mr-mono">BKN</span><span class="mr-sr">Brooklyn Nets</span></label>
     <label for="busamr-CHA" class="chip mr-tc" style="--c-l:#1D1160;--c-lr:29,17,96;--c-d:#3FC7D8;--c-dr:63,199,216" title="Charlotte Hornets"><span class="mr-logo lg-CHA"></span><span class="mr-sr">Charlotte Hornets</span></label>
     <label for="busamr-CHI" class="chip mr-tc" style="--c-l:#CE1141;--c-lr:206,17,65;--c-d:#FF5F79;--c-dr:255,95,121" title="Chicago Bulls"><span class="mr-logo lg-CHI"></span><span class="mr-sr">Chicago Bulls</span></label>
     <label for="busamr-CLE" class="chip mr-tc" style="--c-l:#860038;--c-lr:134,0,56;--c-d:#FDBB30;--c-dr:253,187,48" title="Cleveland Cavaliers"><span class="mr-logo lg-CLE"></span><span class="mr-sr">Cleveland Cavaliers</span></label>
@@ -1031,7 +1025,7 @@
     <div class="mr-j"><span class="mr-num">35</span><div class="mr-who"><p class="mr-p"><b>Reggie Lewis</b></p></div></div>
   </div>
   <div class="mr-blk t-BKN mr-tc" style="--c-l:#1A1A1A;--c-lr:26,26,26;--c-d:#E8EAED;--c-dr:232,234,237">
-    <div class="mr-grp"><span class="chip-dark"><span class="mr-logo lg-BKN"></span></span><h3>Brooklyn Nets</h3><em>9 num&eacute;ros</em></div>
+    <div class="mr-grp"><h3>Brooklyn Nets</h3><em>9 num&eacute;ros</em></div>
     <div class="mr-j"><span class="mr-num">3</span><div class="mr-who"><p class="mr-p"><b>Dra&#382;en Petrovi&#263;</b></p></div></div>
     <div class="mr-j"><span class="mr-num">4</span><div class="mr-who"><p class="mr-p"><b>Wendell Ladner</b></p></div></div>
     <div class="mr-j"><span class="mr-num">5</span><div class="mr-who"><p class="mr-p"><b>Jason Kidd</b></p></div></div>
